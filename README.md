@@ -102,6 +102,18 @@ node tools/maak-geluiden.mjs --opnieuw            # alles opnieuw maken, ook bes
 
 Het gratis niveau (F0) geeft ruim genoeg tekens per maand voor deze lijst.
 
+### De uitspraak controleren
+
+Een computerstem spreekt een los woord soms verkeerd uit. "bad" klonk eerst bijvoorbeeld als het Engelse woord ("bed"). Daarom zegt het script de stem nu altijd expliciet welke taal het is. Om alles na te lopen is er een tweede script. Dat laat Azure elke mp3 beoordelen, zoals bij een taalleerder: elke opname krijgt een score van 0 tot 100.
+
+```bash
+node tools/controleer-uitspraak.mjs
+```
+
+Hiervoor heb je `ffmpeg` nodig. De uitkomst komt in `tools/uitspraak-rapport.md`, met de laagste scores bovenaan. Daar staat ook of Azure het goede woord terughoorde. Een score van 70 tot 80 bij een heel kort woord is meestal prima. Luister bij twijfel zelf even. Klopt een woord echt niet, dan kun je bovenin `tools/maak-geluiden.mjs` bij `UITSPRAAK` een betere uitspraak opgeven, met klanken (IPA) of een andere spelling. Maak dat woord daarna opnieuw met `--opnieuw --alleen <woord>`.
+
+Het Syrisch-Arabisch wordt beoordeeld als Saoedisch-Arabisch, omdat Azure Syrisch niet kan beoordelen. Daar zijn wat lagere scores dus normaal.
+
 ### Portugees uit Brazilië in plaats van Portugal
 
 Het script gebruikt standaard Europees Portugees (`pt-PT`). Komen je leerlingen uit Brazilië, dan pas je bovenin `tools/maak-geluiden.mjs` bij `pt` de stem aan naar `pt-BR-FranciscaNeural` en de `lang` naar `pt-BR`. Zet in `js/woorden.js` ook `bcp` van `pt` op `'pt-BR'`. Verwijder daarna de oude `audio/pt/`-bestanden en draai het script opnieuw.
@@ -207,7 +219,7 @@ Kopieer deze tabel, of print hem, en geef hem mee.
 | wc | tuvalet | تواليت | sanita |  |
 | raam | pencere | شباك | janela |  |
 | spiegel | ayna | مراية | espelho |  |
-| douche | duş | دوش | duche |  |
+| douche | duş | دوش | chuveiro |  |
 | tv | televizyon | تلفزيون | televisão |  |
 | zeep | sabun | صابون | sabonete |  |
 | **lichaam** (categorie) | vücut | جسم | corpo |  |

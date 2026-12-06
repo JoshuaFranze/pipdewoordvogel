@@ -93,10 +93,29 @@ const xmlEscape = t => t
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
+// Uitspraak-hulp: als een woord nog steeds verkeerd klinkt, zet je hier per taal
+// een stukje SSML neer dat in plaats van de tekst wordt uitgesproken.
+// Voorbeeld met klanken (IPA): bad: '<phoneme alphabet="ipa" ph="bɑt">bad</phoneme>'
+// Of gewoon anders gespeld:     tv: 'teevee'
+const UITSPRAAK = {
+  nl: {},
+  tr: {
+    mond: '<phoneme alphabet="ipa" ph="aːˈɯz">ağız</phoneme>',      // score 61 -> 80
+  },
+  ar: {},
+  pt: {
+    oog: '<phoneme alphabet="ipa" ph="ˈoʎu">olho</phoneme>',        // score 35 -> 95
+  },
+};
+
 function maakSsml(k) {
   const { stem, lang } = STEMMEN[k.taal];
+  const eigen = UITSPRAAK[k.taal] && UITSPRAAK[k.taal][k.id];
+  const inhoud = eigen || xmlEscape(k.tekst);
+  // <lang> zegt de stem expliciet welke taal het is. Zonder dit gokt de stem bij
+  // losse woorden soms zelf, en dan wordt "bad" Engels uitgesproken ("bed").
   return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${lang}">` +
-    `<voice name="${stem}"><prosody rate="${k.tempo}">${xmlEscape(k.tekst)}</prosody></voice></speak>`;
+    `<voice name="${stem}"><lang xml:lang="${lang}"><prosody rate="${k.tempo}">${inhoud}</prosody></lang></voice></speak>`;
 }
 
 const bestaat = p => access(p).then(() => true, () => false);

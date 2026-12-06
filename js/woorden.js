@@ -88,7 +88,7 @@ export const WOORDEN = [
   w('wc', 'tuvalet', 'تواليت', 'sanita', 'inhuis'),
   w('raam', 'pencere', 'شباك', 'janela', 'inhuis'),
   w('spiegel', 'ayna', 'مراية', 'espelho', 'inhuis'),
-  w('douche', 'duş', 'دوش', 'duche', 'inhuis'),
+  w('douche', 'duş', 'دوش', 'chuveiro', 'inhuis'),
   w('tv', 'televizyon', 'تلفزيون', 'televisão', 'inhuis'),
   w('zeep', 'sabun', 'صابون', 'sabonete', 'inhuis'),
   // lichaam

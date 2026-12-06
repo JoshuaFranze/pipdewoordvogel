@@ -221,7 +221,7 @@ function koppelTandwiel() {
 }
 
 function opstarten() {
-  document.addEventListener('pointerdown', () => ontgrendel(), { once: true, capture: true });
+  document.addEventListener('pointerdown', () => ontgrendel(), { capture: true });
   zetVolume(instellingen().volume);
   pip.maak(document.getElementById('pip-hoek'));
   document.getElementById('knop-thuis').addEventListener('click', () => ga('start'));

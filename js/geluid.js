@@ -5,12 +5,16 @@ let vol = 1;
 let ontgrendeld = false;
 let stopHuidige = null;
 const ontbreekt = new Set(); // 'taal/id' waarvan de mp3 niet bestaat
+let wachtOpTik = null;        // geluid dat de iPad blokkeerde omdat er nog niet getikt was
 
 const STIL_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAAACABAAZGF0YQAAAAA=';
 
 export function ontgrendel() {
   if (ontgrendeld) return;
   ontgrendeld = true;
+  // Wat geblokkeerd werd (bv. Pip's "Kies een dier") alsnog afspelen, met de mp3.
+  // Kleine pauze: als de tik zelf al een geluid start (bv. op een dier tikken), gaat dat voor.
+  if (wachtOpTik) setTimeout(() => { const w = wachtOpTik; wachtOpTik = null; if (w && !stopHuidige) spreek(w.taal, w.id); }, 450);
   try { const a = new Audio(STIL_WAV); a.volume = 0; a.play().catch(() => {}); } catch (e) { /* niets */ }
   try {
     if ('speechSynthesis' in window) {
@@ -74,6 +78,7 @@ function stop() {
 
 export function spreek(taal, id) {
   stop();
+  wachtOpTik = null;
   return new Promise(resolve => {
     let klaar = false;
     let stopTekst = null;
@@ -102,7 +107,17 @@ export function spreek(taal, id) {
       audio.addEventListener('ended', eind);
       audio.addEventListener('error', terug);
       const p = audio.play();
-      if (p && p.catch) p.catch(terug);
+      if (p && p.catch) p.catch(fout => {
+        // NotAllowedError = de iPad/browser blokkeert geluid tot de eerste tik.
+        // Dan NIET naar de browserstem, maar onthouden en na de eerste tik afspelen.
+        if (fout && fout.name === 'NotAllowedError') {
+          wachtOpTik = { taal, id };
+          ontgrendeld = false;
+          eind();
+          return;
+        }
+        terug();
+      });
     } catch (e) { terug(); }
   });
 }
