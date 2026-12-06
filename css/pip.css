@@ -2,7 +2,7 @@
 #pip-hoek { z-index: 190; right: 28px; bottom: 6px; overflow: visible; touch-action: manipulation; cursor: pointer; }
 #pip-hoek svg.pip-svg { overflow: visible; width: 100%; height: 100%; transform-origin: 50% 90%; }
 .pip-svg * { transform-box: fill-box; }
-.pip-svg .p-spiegel { transform-box: view-box; }
+.pip-svg [transform] { transform-box: view-box; }
 .pip-svg .sp { display: none; }
 .pip-svg.heeft-hoedje .sp-hoedje, .pip-svg.heeft-zonnebril .sp-zonnebril, .pip-svg.heeft-strik .sp-strik,
 .pip-svg.heeft-kroon .sp-kroon, .pip-svg.heeft-sjaal .sp-sjaal, .pip-svg.heeft-cape .sp-cape { display: inline; }
@@ -16,14 +16,12 @@
 .p-pupil { transition: transform .25s ease-out; }
 .vleugel { transform-origin: 92% 10%; }
 .p-kuif { transform-origin: 50% 100%; animation: pip-kuif 5s ease-in-out infinite; }
-.p-staart { transform-origin: 50% 20%; animation: pip-staart 3.6s ease-in-out infinite; }
 .p-vraag { transform-origin: 50% 100%; }
 .pip-svg.vliegt .p-poten { opacity: 0; }
 .p-snavel-onder, .p-snavel-boven { transform-origin: 50% 0%; }
 @keyframes pip-wiebel { 0%,100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
 @keyframes pip-adem { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.018, 1.03); } }
 @keyframes pip-kuif { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
-@keyframes pip-staart { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
 
 /* tekstwolkje */
 .pip-wolk { position: absolute; right: 78%; bottom: 74%; width: max-content; max-width: min(300px, 55vw); padding: 12px 20px; background: #fff; color: var(--tekst, #2b3a55);
@@ -125,7 +123,7 @@
 
 @media (max-height: 640px) { .cadeau { width: 240px; height: 240px; } .sticker-groot { width: 210px; height: 210px; margin: -105px 0 0 -105px; } }
 @media (prefers-reduced-motion: reduce) {
-  .p-wiebel, .p-adem, .p-kuif, .p-staart { animation: none; }
+  .p-wiebel, .p-adem, .p-kuif { animation: none; }
   .cadeau { animation: none; }
   .sticker-overlay .straal { animation: none; }
   .pip-wijs { animation: none; } .pip-wijs > i, .pip-wijs-ring { animation: none; }

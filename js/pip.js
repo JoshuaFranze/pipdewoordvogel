@@ -7,12 +7,12 @@ export const SPULLETJES = ['hoedje', 'zonnebril', 'strik', 'kroon', 'sjaal', 'ca
 
 /* ---- accessoires: [markup, viewBox voor het icoontje] ---- */
 const SP = {
-  cape: ['<path d="M50 96Q14 150 24 196Q100 214 176 196Q186 150 150 96Z" fill="#e8445e" stroke="#b92a44" stroke-width="3" stroke-linejoin="round"/><path d="M62 130Q100 150 138 130L150 196Q100 206 50 196Z" fill="#ff7a8c" opacity=".55"/><circle cx="62" cy="128" r="8" fill="#ffd23f" stroke="#e0a000" stroke-width="3"/><circle cx="138" cy="128" r="8" fill="#ffd23f" stroke="#e0a000" stroke-width="3"/>', '10 90 180 130'],
-  sjaal: ['<path d="M138 150L158 156L164 198L140 200Z" fill="#3fb8c4" stroke="#1f8e9c" stroke-width="3" stroke-linejoin="round"/><path d="M142 168L161 173M141 184L162 189" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M44 132Q100 168 156 132L152 156Q100 190 48 156Z" fill="#3fb8c4" stroke="#1f8e9c" stroke-width="3" stroke-linejoin="round"/><path d="M66 150L64 168M92 160L92 178M118 160L120 178M140 150L142 166" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>', '30 120 150 90'],
-  zonnebril: ['<path d="M56 94Q40 90 28 98M144 94Q160 90 172 98" stroke="#2b2b45" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M96 96Q100 90 104 96" stroke="#2b2b45" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="54" y="80" width="46" height="34" rx="16" fill="#2b2b45" stroke="#ff7eb6" stroke-width="4"/><rect x="100" y="80" width="46" height="34" rx="16" fill="#2b2b45" stroke="#ff7eb6" stroke-width="4"/><path d="M62 90l12-3M108 90l12-3" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>', '20 70 160 60'],
-  strik: ['<g transform="rotate(-22 66 62)"><path d="M66 62L40 44Q34 62 40 80Z" fill="#ff5fa2" stroke="#d63a82" stroke-width="3" stroke-linejoin="round"/><path d="M66 62L92 44Q98 62 92 80Z" fill="#ff5fa2" stroke="#d63a82" stroke-width="3" stroke-linejoin="round"/><circle cx="48" cy="62" r="3.5" fill="#fff"/><circle cx="84" cy="62" r="3.5" fill="#fff"/><circle cx="66" cy="62" r="9" fill="#ff8cc2" stroke="#d63a82" stroke-width="3"/></g>', '28 30 80 60'],
-  kroon: ['<path d="M70 64L68 32L86 48L100 22L114 48L132 32L130 64Z" fill="#ffd23f" stroke="#e0a000" stroke-width="3.5" stroke-linejoin="round"/><rect x="68" y="58" width="62" height="10" rx="4" fill="#ffbf1f" stroke="#e0a000" stroke-width="3"/><circle cx="100" cy="46" r="5" fill="#ff5a6e"/><circle cx="82" cy="63" r="3" fill="#4aa8ff"/><circle cx="118" cy="63" r="3" fill="#5bd07a"/><circle cx="68" cy="30" r="4" fill="#ffe27a" stroke="#e0a000" stroke-width="2"/><circle cx="132" cy="30" r="4" fill="#ffe27a" stroke="#e0a000" stroke-width="2"/><circle cx="100" cy="21" r="4.5" fill="#ffe27a" stroke="#e0a000" stroke-width="2"/>', '56 10 88 66'],
-  hoedje: ['<g transform="rotate(16 106 60)"><path d="M106 6L132 64Q106 72 80 64Z" fill="#ff7eb6" stroke="#d63a82" stroke-width="3" stroke-linejoin="round"/><path d="M96 30L118 36M90 46L124 53" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle cx="104" cy="52" r="3.5" fill="#ffd23f"/><circle cx="118" cy="26" r="3" fill="#4aa8ff"/><circle cx="106" cy="6" r="8" fill="#ffd23f" stroke="#e0a000" stroke-width="3"/></g>', '60 -4 100 80'],
+  cape: ['<path d="M46 90Q4 140 10 184Q100 198 190 184Q196 140 154 90Z" fill="#e8445e" stroke="#b92a44" stroke-width="3" stroke-linejoin="round"/><path d="M58 128Q100 148 142 128L156 182Q100 192 44 182Z" fill="#ff7a8c" opacity=".55"/>', '2 84 196 118'],
+  sjaal: ['<path d="M134 148L158 156L162 190L138 192Z" fill="#3fb8c4" stroke="#1f8e9c" stroke-width="3" stroke-linejoin="round"/><path d="M141 166L160 172M140 180L161 186" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M40 122Q100 166 160 122L156 150Q100 190 44 150Z" fill="#3fb8c4" stroke="#1f8e9c" stroke-width="3" stroke-linejoin="round"/><path d="M62 140L60 158M88 152L88 170M114 152L116 170M140 140L142 158" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>', '30 116 140 80'],
+  zonnebril: ['<path d="M52 88Q42 84 34 90M148 88Q158 84 166 90" stroke="#2b2b45" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M96 88Q100 83 104 88" stroke="#2b2b45" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="51" y="73" width="48" height="36" rx="17" fill="#2b2b45" stroke="#ff7eb6" stroke-width="4"/><rect x="101" y="73" width="48" height="36" rx="17" fill="#2b2b45" stroke="#ff7eb6" stroke-width="4"/><path d="M59 84l12-3M109 84l12-3" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>', '28 66 144 50'],
+  strik: ['<path d="M100 138L70 123Q63 138 70 153Z" fill="#ff5fa2" stroke="#d63a82" stroke-width="3" stroke-linejoin="round"/><path d="M100 138L130 123Q137 138 130 153Z" fill="#ff5fa2" stroke="#d63a82" stroke-width="3" stroke-linejoin="round"/><circle cx="78" cy="138" r="3.5" fill="#fff"/><circle cx="122" cy="138" r="3.5" fill="#fff"/><circle cx="100" cy="138" r="9" fill="#ff8cc2" stroke="#d63a82" stroke-width="3"/>', '56 116 88 44'],
+  kroon: ['<g transform="translate(0 -4)"><path d="M70 64L68 32L86 48L100 22L114 48L132 32L130 64Z" fill="#ffd23f" stroke="#e0a000" stroke-width="3.5" stroke-linejoin="round"/><rect x="68" y="58" width="62" height="10" rx="4" fill="#ffbf1f" stroke="#e0a000" stroke-width="3"/><circle cx="100" cy="46" r="5" fill="#ff5a6e"/><circle cx="82" cy="63" r="3" fill="#4aa8ff"/><circle cx="118" cy="63" r="3" fill="#5bd07a"/><circle cx="68" cy="30" r="4" fill="#ffe27a" stroke="#e0a000" stroke-width="2"/><circle cx="132" cy="30" r="4" fill="#ffe27a" stroke="#e0a000" stroke-width="2"/><circle cx="100" cy="21" r="4.5" fill="#ffe27a" stroke="#e0a000" stroke-width="2"/></g>', '56 6 88 66'],
+  hoedje: ['<g transform="rotate(14 106 60)"><path d="M106 4L132 62Q106 70 80 62Z" fill="#ff7eb6" stroke="#d63a82" stroke-width="3" stroke-linejoin="round"/><path d="M96 28L118 34M90 44L124 51" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle cx="104" cy="50" r="3.5" fill="#ffd23f"/><circle cx="118" cy="24" r="3" fill="#4aa8ff"/><circle cx="106" cy="4" r="8" fill="#ffd23f" stroke="#e0a000" stroke-width="3"/></g>', '60 -8 100 80'],
 };
 
 export function spulletjeIcoon(naam) {
@@ -21,43 +21,40 @@ export function spulletjeIcoon(naam) {
   return `<svg viewBox="${s[1]}" aria-hidden="true">${s[0]}</svg>`;
 }
 
-const ZIJ = '<g transform="translate(14 18) scale(.84)"><path d="M60 108C28 112 14 142 30 168C52 168 68 150 74 128Z" fill="#35c4c9" stroke="#1d9aa3" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 150Q46 146 58 136M40 162Q54 158 66 146" stroke="#8eeef0" stroke-width="4" stroke-linecap="round" fill="none"/></g>';
+const ZIJ = '<path d="M47 96C35 98 24 113 27 129C30 143 44 145 50 134C55 122 55 108 47 96Z" fill="#e8601c" stroke="#d24f14" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 111Q34 122 38 132" stroke="#f58a45" stroke-width="3.5" stroke-linecap="round" fill="none" opacity=".8"/>';
+
+const OOG = (x, g) => `<g class="p-oog ${g}"><ellipse cx="${x}" cy="90" rx="20" ry="17.5" fill="#fff"/>
+        <g class="p-pupil"><circle cx="${x + 5}" cy="93" r="9" fill="#2a2347"/><circle cx="${x + 2}" cy="89.5" r="3.4" fill="#fff"/><circle cx="${x + 8}" cy="97" r="1.6" fill="#fff"/></g>
+        <ellipse class="p-ooglid" cx="${x}" cy="90" rx="21.5" ry="19" fill="#ff7c32"/></g>`;
 
 const SVG = `
 <svg viewBox="0 -10 200 220" class="pip-svg" aria-hidden="true">
   <defs>
-    <radialGradient id="pg-lijf" cx="45%" cy="30%" r="80%"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#ffc83a"/><stop offset="1" stop-color="#ff9a2e"/></radialGradient>
-    <radialGradient id="pg-buik" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffeaa0"/></radialGradient>
+    <radialGradient id="pg-lijf" cx="42%" cy="32%" r="78%"><stop offset="0" stop-color="#ff8d45"/><stop offset=".6" stop-color="#ff7a2f"/><stop offset="1" stop-color="#ee6420"/></radialGradient>
+    <radialGradient id="pg-buik" cx="50%" cy="38%" r="68%"><stop offset="0" stop-color="#ffe3cc"/><stop offset="1" stop-color="#ffd0ae"/></radialGradient>
   </defs>
-  <ellipse class="p-schaduw" cx="100" cy="190" rx="52" ry="8" fill="#2b3a55" opacity=".16"/>
-  <g class="p-poten" fill="none" stroke="#ff7a2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M84 160V180M84 180L72 186M84 180L84 189M84 180L96 186"/>
-    <path d="M118 160V180M118 180L106 186M118 180L118 189M118 180L130 186"/>
-  </g>
+  <ellipse class="p-schaduw" cx="100" cy="193" rx="56" ry="8" fill="#1d2a44" opacity=".2"/>
   <g class="p-wiebel"><g class="p-kantel"><g class="p-adem">
     <g class="sp sp-cape">${SP.cape[0]}</g>
-    <g class="p-staart"><path d="M96 158L70 192Q82 196 96 186Z" fill="#35c4c9" stroke="#1d9aa3" stroke-width="3" stroke-linejoin="round"/><path d="M110 160L120 198Q132 192 128 176Z" fill="#35c4c9" stroke="#1d9aa3" stroke-width="3" stroke-linejoin="round"/></g>
-    <g class="p-kuif" stroke="#1d9aa3" stroke-width="3" stroke-linejoin="round">
-      <path class="k1" d="M100 56Q82 38 76 24Q94 28 102 52Z" fill="#35c4c9"/>
-      <path class="k3" d="M100 56Q118 38 124 24Q106 28 98 52Z" fill="#35c4c9"/>
-      <path class="k2" d="M100 58Q92 32 100 12Q110 32 100 58Z" fill="#4fdde0"/>
+    <g class="p-poten" fill="none" stroke="#f0661f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M86 168V183M86 183L76 190M86 183V191M86 183L96 190"/>
+      <path d="M114 168V183M114 183L104 190M114 183V191M114 183L124 190"/>
     </g>
-    <ellipse class="p-lijf" cx="100" cy="108" rx="64" ry="60" fill="url(#pg-lijf)" stroke="#f08a1c" stroke-width="3.5"/>
-    <ellipse cx="100" cy="132" rx="38" ry="28" fill="url(#pg-buik)" opacity=".95"/>
-    <ellipse cx="72" cy="66" rx="20" ry="9" fill="#fff" opacity=".35" transform="rotate(-28 72 66)"/>
-    <circle cx="62" cy="120" r="10" fill="#ff7b8f" opacity=".55"/><circle cx="138" cy="120" r="10" fill="#ff7b8f" opacity=".55"/>
+    <g class="p-kuif" fill="none" stroke="#e8601c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="k1" d="M97 50C95 36 97 26 90 21C84 18 79 24 84 28"/>
+      <path class="k2" d="M103 50C105 36 103 26 110 21C116 18 121 24 116 28"/>
+    </g>
+    <circle class="p-lijf" cx="100" cy="108" r="66" fill="url(#pg-lijf)" stroke="#e8631d" stroke-width="2.5"/>
+    <ellipse cx="100" cy="137" rx="45" ry="35" fill="url(#pg-buik)"/>
+    <ellipse cx="68" cy="62" rx="18" ry="8" fill="#fff" opacity=".22" transform="rotate(-30 68 62)"/>
+    <circle cx="58" cy="116" r="10" fill="#ff8fa6" opacity=".8"/><circle cx="142" cy="116" r="10" fill="#ff8fa6" opacity=".8"/>
     <g class="p-vleugel-l"><g class="vleugel">${ZIJ}</g></g>
     <g class="p-spiegel" transform="translate(200 0) scale(-1 1)"><g class="p-vleugel-r"><g class="vleugel">${ZIJ}</g></g></g>
     <g class="p-gezicht">
-      <g class="p-oog p-oog-l"><circle cx="76" cy="96" r="21" fill="#fff" stroke="#e8861a" stroke-width="3"/>
-        <g class="p-pupil"><circle cx="76" cy="98" r="14" fill="#3a2a55"/><circle cx="70" cy="91" r="5.5" fill="#fff"/><circle cx="82" cy="104" r="2.6" fill="#fff"/></g>
-        <ellipse class="p-ooglid" cx="76" cy="96" rx="22" ry="22" fill="#ffc83a" stroke="#f08a1c" stroke-width="3"/></g>
-      <g class="p-oog p-oog-r"><circle cx="124" cy="96" r="21" fill="#fff" stroke="#e8861a" stroke-width="3"/>
-        <g class="p-pupil"><circle cx="124" cy="98" r="14" fill="#3a2a55"/><circle cx="118" cy="91" r="5.5" fill="#fff"/><circle cx="130" cy="104" r="2.6" fill="#fff"/></g>
-        <ellipse class="p-ooglid" cx="124" cy="96" rx="22" ry="22" fill="#ffc83a" stroke="#f08a1c" stroke-width="3"/></g>
-      <path class="p-snavel-onder" d="M89 122Q100 127 111 122Q109 135 100 136Q91 135 89 122Z" fill="#ff6a2a" stroke="#d94f12" stroke-width="3" stroke-linejoin="round"/>
-      <path class="p-snavel-boven" d="M84 114Q100 98 116 114Q110 126 100 127Q90 126 84 114Z" fill="#ff8a3d" stroke="#d94f12" stroke-width="3" stroke-linejoin="round"/>
-      <ellipse cx="94" cy="111" rx="4" ry="2.5" fill="#ffc08a" opacity=".8"/>
+      ${OOG(72, 'p-oog-l')}
+      ${OOG(128, 'p-oog-r')}
+      <path class="p-snavel-onder" d="M93 113H107L100 126Z" fill="#ff8a2e" stroke="#e8761a" stroke-width="2" stroke-linejoin="round"/>
+      <path class="p-snavel-boven" d="M90 108H110L100 123Z" fill="#ffb52e" stroke="#ee9318" stroke-width="2.2" stroke-linejoin="round"/>
     </g>
     <g class="sp sp-sjaal">${SP.sjaal[0]}</g>
     <g class="sp sp-zonnebril">${SP.zonnebril[0]}</g>
@@ -65,7 +62,7 @@ const SVG = `
     <g class="sp sp-hoedje">${SP.hoedje[0]}</g>
     <g class="sp sp-kroon">${SP.kroon[0]}</g>
   </g></g></g>
-  <g class="p-vraag" opacity="0"><text x="146" y="40" font-size="52" font-weight="700" fill="#7c5fd6" stroke="#fff" stroke-width="6" paint-order="stroke" font-family="Andika, sans-serif">?</text></g>
+  <g class="p-vraag" opacity="0"><text x="142" y="34" font-size="52" font-weight="700" fill="#7c5fd6" stroke="#fff" stroke-width="6" paint-order="stroke" font-family="Andika, sans-serif">?</text></g>
 </svg>`;
 
 /* ---------------- toestand ---------------- */
@@ -82,7 +79,7 @@ function anim(el, frames, opts) {
 }
 const klaar = a => (a ? a.finished.catch(() => {}) : Promise.resolve());
 
-function klap(aantal = 4, hoek_ = -38, duur = 170) {
+function klap(aantal = 4, hoek_ = 38, duur = 170) {
   if (stil()) return Promise.resolve();
   const fr = [{ transform: 'rotate(0)' }, { transform: `rotate(${hoek_}deg)` }, { transform: 'rotate(0)' }];
   const a = [anim(q('.p-vleugel-l .vleugel'), fr, { duration: duur, iterations: aantal }), anim(q('.p-vleugel-r .vleugel'), fr, { duration: duur, iterations: aantal })];
@@ -109,7 +106,7 @@ function kantelLus() {
 
 function kijkNaar(dx, dy) {
   const n = Math.hypot(dx, dy) || 1;
-  const x = (dx / n) * 5, y = (dy / n) * 4;
+  const x = (dx / n) * 4, y = (dy / n) * 3;
   svg.querySelectorAll('.p-pupil').forEach(p => { p.style.transform = `translate(${x}px, ${y}px)`; });
 }
 function kijkRecht() { svg.querySelectorAll('.p-pupil').forEach(p => { p.style.transform = ''; }); }
@@ -223,7 +220,7 @@ export const pip = {
       { transform: 'translate(-60px,-230px) scale(.95,1.1)', offset: .32 }, { transform: 'translate(-110px,-290px) scale(1)', offset: .5 },
       { transform: 'translate(-40px,-230px)', offset: .7 }, { transform: 'translate(0,0) scale(1.12,.88)', offset: .93 }, { transform: 'translate(0,0) scale(1,1)' }], { duration: duur, easing: 'cubic-bezier(.4,0,.4,1)' });
     const draai = anim(q('.p-kantel'), [{ transform: 'rotate(0)' }, { transform: 'rotate(0)', offset: .32 }, { transform: 'rotate(360deg)', offset: .68 }, { transform: 'rotate(360deg)' }], { duration: duur });
-    const sloep = klap(12, -50, 130);
+    const sloep = klap(12, 50, 130);
     svg.classList.add('vliegt');
     await Promise.all([klaar(vlucht), klaar(draai), sloep]);
     svg.classList.remove('vliegt');
@@ -241,7 +238,7 @@ export const pip = {
       { transform: 'translate(0,0)' }, { transform: 'translate(-14px,-22px)', offset: .15 }, { transform: 'translate(0,0)', offset: .3 }, { transform: 'translate(14px,-22px)', offset: .45 },
       { transform: 'translate(0,0)', offset: .6 }, { transform: 'translate(-10px,-36px) scale(.96,1.06)', offset: .8 }, { transform: 'translate(0,0) scale(1.06,.94)', offset: .92 }, { transform: 'translate(0,0)' }], { duration: 1500 });
     const draai = anim(q('.p-kuif'), [{ transform: 'rotate(0)' }, { transform: 'rotate(-12deg)' }, { transform: 'rotate(12deg)' }, { transform: 'rotate(-12deg)' }, { transform: 'rotate(0)' }], { duration: 750, iterations: 2 });
-    return bezig(Promise.all([klaar(heup), klaar(stap), klaar(draai), klap(7, -42, 200)]));
+    return bezig(Promise.all([klaar(heup), klaar(stap), klaar(draai), klap(7, 42, 200)]));
   },
 
   wijsNaar(el) {
