@@ -1,9 +1,9 @@
 // Profielen, instellingen en voortgang (localStorage).
-import { WOORDEN } from './woorden.js';
+import { WOORDEN, CATEGORIEEN } from './woorden.js';
 
 const SLEUTEL_PROFIELEN = 'pip-profielen';
 const SLEUTEL_INSTELLINGEN = 'pip-instellingen';
-const ALLE_CATEGORIEEN = ['dieren', 'eten', 'buiten', 'spullen'];
+const ALLE_CATEGORIEEN = CATEGORIEEN.map(c => c.id);
 
 function lees(sleutel, standaard) {
   try {

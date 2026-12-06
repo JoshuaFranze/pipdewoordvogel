@@ -132,10 +132,14 @@ body[data-scherm="profiel"] #knop-thuis, body[data-scherm="profiel"] #knop-stick
 /* ---------- kaarten ---------- */
 .kaart { --kleur: var(--blauw); --kleur-d: var(--blauw-d); position: relative; width: 240px; padding: 16px 16px 12px; background: #fff; border: 8px solid var(--kleur); border-radius: 44px;
   box-shadow: 0 8px 0 var(--kleur-d), var(--schaduw); display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.kaart[data-categorie="dieren"]  { --kleur: #ff9f43; --kleur-d: #e07b12; }
-.kaart[data-categorie="eten"]    { --kleur: #ff7eb6; --kleur-d: #e0558f; }
-.kaart[data-categorie="buiten"]  { --kleur: #5bd07a; --kleur-d: #34a755; }
+.kaart[data-categorie="dieren"] { --kleur: #ff9f43; --kleur-d: #e07b12; }
+.kaart[data-categorie="eten"]  { --kleur: #ff7eb6; --kleur-d: #e0558f; }
+.kaart[data-categorie="buiten"] { --kleur: #5bd07a; --kleur-d: #34a755; }
 .kaart[data-categorie="spullen"] { --kleur: #a78bfa; --kleur-d: #7c5fd6; }
+.kaart[data-categorie="inhuis"] { --kleur: #4aa8ff; --kleur-d: #2f80d6; }
+.kaart[data-categorie="lichaam"] { --kleur: #ff6b6b; --kleur-d: #d94848; }
+.kaart[data-categorie="kleding"] { --kleur: #ffd23f; --kleur-d: #e0a800; }
+.kaart[data-categorie="vervoer"] { --kleur: #2ec4b6; --kleur-d: #1f9e92; }
 .kaart-plaatje { width: 100%; max-width: 150px; aspect-ratio: 1; display: block; }
 .kaart-woord { font-size: 2.4rem; font-weight: 700; line-height: 1.1; text-transform: lowercase; }
 .kaart-thuis { display: flex; align-items: center; gap: 10px; width: 100%; justify-content: center; border-top: 4px dotted #d3deec; padding-top: 8px; font-size: 1.6rem; }
@@ -157,6 +161,8 @@ body[data-scherm="profiel"] #knop-thuis, body[data-scherm="profiel"] #knop-stick
 .instellingen h2 { margin: 0 0 12px; font-size: 1.4rem; }
 .instellingen p { margin: 0 0 10px; }
 .keuze-rij { display: flex; flex-wrap: wrap; gap: 12px; }
+.keuze-rij.twee-kolommen { display: grid; grid-template-columns: repeat(2, 1fr); }
+.keuze-rij.twee-kolommen .keuze { justify-content: flex-start; }
 .keuze { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 8px 20px; border-radius: 32px; border: 5px solid #cfe0f5; background: #f4f9ff; font-size: 1.2rem; font-weight: 700; }
 .keuze img { width: 40px; height: 40px; }
 .keuze[aria-pressed="true"] { border-color: var(--groen-d); background: #dff7e5; }

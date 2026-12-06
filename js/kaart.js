@@ -64,6 +64,39 @@ export function maakKaart(woord, { thuistaal = true } = {}) {
   return kaart;
 }
 
+// Plaatjekaart voor 'verbinden': groot plaatje (tik = Nederlands woord), eronder klein het
+// woord in de thuistaal met eigen luisterknop. Geen Nederlands woord op de kaart.
+export function maakPlaatjeKaart(woord) {
+  const kaart = document.createElement('div');
+  kaart.className = 'kaart plaatjekaart';
+  kaart.dataset.id = woord.id;
+  if (categorieVan(woord)) kaart.dataset.categorie = categorieVan(woord);
+
+  const img = document.createElement('img');
+  img.className = 'kaart-plaatje';
+  img.src = woord.plaatje;
+  img.alt = '';
+  img.draggable = false;
+  kaart.append(img);
+  img.addEventListener('click', () => praat(kaart, 'nl', woord.id));
+
+  const taal = staat.profiel && staat.profiel.taal;
+  if (taal && woord[taal]) {
+    const thuis = document.createElement('div');
+    thuis.className = 'kaart-thuis';
+    thuis.dir = (TALEN[taal] && TALEN[taal].dir) || 'ltr';
+    thuis.lang = taal;
+    const knop = maakLuisterknop();
+    const tekst = document.createElement('span');
+    tekst.className = 'kaart-thuis-tekst';
+    tekst.textContent = woord[taal];
+    thuis.append(knop, tekst);
+    knop.addEventListener('click', () => praat(kaart, taal, woord.id));
+    kaart.append(thuis);
+  }
+  return kaart;
+}
+
 export function maakWoordKaartje(woord) {
   const k = document.createElement('div');
   k.className = 'woordkaartje';

@@ -157,7 +157,7 @@ registreer('instellingen', {
 
     // categorieën
     const catSec = h('section', {}, h('h2', {}, "Categorieën in de spellen"));
-    const catRij = h('div', { klasse: 'keuze-rij' });
+    const catRij = h('div', { klasse: 'keuze-rij twee-kolommen' });
     for (const cat of CATEGORIEEN) {
       const k = h('button', { klasse: 'keuze', type: 'button', 'data-cat': cat.id, 'aria-pressed': String(inst.categorieen.includes(cat.id)), onclick: () => {
         const nu = instellingen().categorieen.slice();

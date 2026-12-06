@@ -1,6 +1,6 @@
 // Spel 1: verbinden. Sleep een lijn van het plaatje naar het goede woord.
 import { registreer } from './scherm.js';
-import { maakKaart, maakWoordKaartje } from './kaart.js';
+import { maakPlaatjeKaart, maakWoordKaartje } from './kaart.js';
 import { kiesWoorden, instellingen, registreerAntwoord } from './staat.js';
 import { spreek } from './geluid.js';
 import { pip } from './pip.js';
@@ -28,6 +28,8 @@ function maakPunt(kant) {
 }
 
 /* ---------- geometrie ---------- */
+// Middelpunt van het bolletje, in dezelfde pixels als de SVG-laag (die vult het veld, zonder viewBox).
+// De kaarten en bolletjes krijgen in dit spel nooit een transform (schaal/draai), anders klopt de rect niet.
 function puntVan(el) {
   const v = s.veld.getBoundingClientRect();
   const r = (el.querySelector('.vb-punt') || el).getBoundingClientRect();
@@ -215,8 +217,8 @@ function nieuweRonde(animatie) {
   const kolL = document.createElement('div'); kolL.className = 'vb-kol';
   const kolR = document.createElement('div'); kolR.className = 'vb-kol rechts';
   s.links = woorden.map((w, i) => {
-    const k = maakKaart(w);
-    k.classList.add('compact', 'vb-links');
+    const k = maakPlaatjeKaart(w);
+    k.classList.add('vb-links');
     k.dataset.kleur = KLEUREN[i % KLEUREN.length][0];
     k.style.setProperty('--kleur', KLEUREN[i % KLEUREN.length][0]);
     k.style.setProperty('--kleur-d', KLEUREN[i % KLEUREN.length][1]);
