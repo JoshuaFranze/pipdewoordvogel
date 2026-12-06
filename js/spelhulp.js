@@ -7,6 +7,11 @@ import { geefSticker } from './stickers.js';
 
 export const MIN_SLEEP = 10; // px beweging: minder = tik, meer = sleep
 
+// Telefoon (staand of liggend): minder kaarten per ronde zodat alles zonder scrollen past.
+// Gelijk aan de media queries voor telefoons in de css.
+export const KLEIN_SCHERM = () => !!(window.matchMedia &&
+  matchMedia('(max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape)').matches);
+
 export const MINDER_BEWEGING = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 export function schud(lijst) {

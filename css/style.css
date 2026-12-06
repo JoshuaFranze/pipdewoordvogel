@@ -16,13 +16,14 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { height: 100%; margin: 0; }
+html, body { height: 100%; margin: 0; overscroll-behavior: none; }
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 body {
   font-family: 'Andika', system-ui, 'Segoe UI Rounded', sans-serif;
   color: var(--tekst);
   background: linear-gradient(#8fd0ff 0%, #c9ebff 55%, #eaf8ff 100%);
   background-attachment: fixed;
+  height: 100vh; height: 100dvh;
   display: flex; flex-direction: column;
   overflow: hidden;
   touch-action: manipulation;
@@ -30,7 +31,8 @@ body {
   -webkit-touch-callout: none;
   overscroll-behavior: none;
 }
-img { -webkit-user-drag: none; }
+img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+button, .kaart, .woordkaartje, .mand { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 
 /* ---------- lucht ---------- */
@@ -49,8 +51,11 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
   background: radial-gradient(ellipse at 50% 0, #9be59a, #78d27f); opacity: .75; }
 
 /* ---------- kop ---------- */
-#kop { position: relative; z-index: 10; height: var(--kop-hoogte); flex: none; display: flex; align-items: center; gap: 14px;
-  padding: 10px 18px; padding-top: max(10px, env(safe-area-inset-top)); }
+#kop { position: relative; z-index: 10; height: calc(var(--kop-hoogte) + env(safe-area-inset-top, 0px)); flex: none; display: flex; align-items: center; gap: 14px;
+  padding: 10px max(18px, env(safe-area-inset-right)) 10px max(18px, env(safe-area-inset-left)); padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  pointer-events: none; }
+#kop > * { pointer-events: auto; }
+#kop > .kop-ruimte { pointer-events: none; }
 .kop-ruimte { flex: 1; }
 .ronde-knop { position: relative; width: 72px; height: 72px; flex: none; border-radius: 50%; border: 5px solid var(--blauw-d);
   background: var(--blauw); color: #fff; display: grid; place-items: center; padding: 0;
@@ -69,8 +74,8 @@ body[data-scherm="profiel"] #knop-thuis, body[data-scherm="profiel"] #knop-stick
 
 /* ---------- scherm + pip ---------- */
 #scherm { position: relative; z-index: 1; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 8px 24px 16px; overflow: hidden; }
-#pip-hoek { position: fixed; z-index: 20; right: 10px; bottom: 10px; width: 150px; height: 150px; }
+  padding: 8px max(24px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); overflow: hidden; }
+#pip-hoek { position: fixed; z-index: 20; right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); width: var(--pip, 150px); height: var(--pip, 150px); }
 #pip-hoek svg { width: 100%; height: 100%; display: block; }
 .placeholder { font-size: 3rem; font-weight: 700; background: #fff; padding: 40px 60px; border-radius: 40px; box-shadow: var(--schaduw); }
 
@@ -177,13 +182,129 @@ body[data-scherm="profiel"] #knop-thuis, body[data-scherm="profiel"] #knop-stick
 @media (orientation: portrait) {
   .spelknoppen { flex-direction: column; gap: 36px; }
   .spelknop { --maat: min(72vw, 34vh); }
-  #pip-hoek { width: 130px; height: 130px; }
+  :root { --pip: 130px; }
 }
 @media (max-height: 640px) {
   :root { --kop-hoogte: 76px; }
   .avatar-knop { width: 150px; height: 150px; }
   .taal-knop { min-height: 230px; }
   .taal-knop svg { width: 100px; height: 100px; }
+}
+
+/* =====================================================================
+   TELEFOONS
+   staand : smal scherm (max-width 600px)
+   liggend: weinig hoogte (max-height 500px) -> de kop wordt een kolom links
+   ===================================================================== */
+@media (max-width: 600px) and (orientation: portrait) {
+  :root { --kop-hoogte: 64px; --knop: 52px; --pip: 84px; }
+  #kop { gap: 8px; padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left)); padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
+  .ronde-knop { width: var(--knop); height: var(--knop); border-width: 4px; box-shadow: 0 4px 0 var(--blauw-d), 0 8px 12px rgba(40, 80, 140, .22); }
+  .ronde-knop svg { width: 30px; height: 30px; }
+  #knop-stickers { box-shadow: 0 4px 0 var(--roze-d), 0 8px 12px rgba(40, 80, 140, .22); }
+  .ronde-knop.klein { width: 44px; height: 44px; box-shadow: 0 3px 0 #b9c7da, 0 6px 10px rgba(40, 80, 140, .15); }
+  .ronde-knop.klein svg { width: 26px; height: 26px; }
+  .ronde-knop svg.ring { inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); }
+  .ronde-knop:active { transform: translateY(3px); }
+  /* terug- en herhaalknop nemen de plek in de kop over (de kop is dan leeg) */
+  .terug-knop { position: fixed; left: max(10px, env(safe-area-inset-left)); top: calc(env(safe-area-inset-top, 0px) + 6px); z-index: 12; }
+  #scherm { padding: 4px max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+  #pip-hoek { right: max(6px, env(safe-area-inset-right)); bottom: max(4px, env(safe-area-inset-bottom)); }
+
+  .knop { min-height: 56px; font-size: 1.3rem; padding: 8px 22px; border-width: 5px; border-radius: 30px; box-shadow: 0 6px 0 var(--blauw-d), 0 12px 18px rgba(40, 80, 140, .25); }
+  .knop.groen { box-shadow: 0 6px 0 var(--groen-d), 0 12px 18px rgba(40, 80, 140, .25); }
+  .knop.rood { box-shadow: 0 6px 0 var(--rood-d), 0 12px 18px rgba(40, 80, 140, .25); }
+
+  /* profielkeuze + taalkeuze */
+  .profiel-scherm { gap: 12px; padding-bottom: calc(var(--pip) * .4); }
+  .rooster { gap: clamp(10px, 3.5vw, 18px); }
+  .avatar-knop { --av: clamp(84px, min(29vw, 17dvh), 150px); width: var(--av); height: var(--av); padding: 10px; border-width: 6px;
+    box-shadow: 0 6px 0 var(--kleur-d, var(--oranje-d)), 0 10px 16px rgba(40, 80, 140, .22); }
+  .avatar-knop.kleiner { --av: clamp(76px, min(27vw, 13dvh), 130px); padding: 8px; }
+  .avatar-knop:active { transform: translateY(5px); }
+  .taal-rij { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 16px; width: min(100%, 340px); }
+  .taal-knop { width: 100%; min-height: 0; flex-direction: row; justify-content: flex-start; gap: 16px; padding: 10px 20px; border-width: 6px; border-radius: 36px;
+    box-shadow: 0 6px 0 var(--kleur-d), 0 12px 18px rgba(40, 80, 140, .22); }
+  .taal-knop svg { width: clamp(64px, 18dvh, 96px); height: clamp(64px, 18dvh, 96px); flex: none; }
+  .taal-knop .taalnaam { font-size: 1.8rem; text-align: start; }
+  .taal-knop:active, .taal-knop.gekozen { transform: translateY(5px); }
+
+  /* start */
+  .start { gap: 8px; padding-bottom: calc(var(--pip) + 4px); }
+  .avatar-klein { width: var(--knop); height: var(--knop); padding: 5px; border-width: 4px; box-shadow: 0 4px 0 var(--oranje-d), 0 8px 12px rgba(40, 80, 140, .2); }
+  .spelknoppen { gap: clamp(14px, 3dvh, 28px); min-height: 0; }
+  .spelknop { --maat: min(64vw, 26dvh); border-width: 7px; padding: 8px; box-shadow: 0 9px 0 var(--kleur-d), 0 16px 24px rgba(40, 80, 140, .25); }
+  .spelknop:active { transform: translateY(7px); }
+  .naamsvermelding { font-size: .68rem; max-width: calc(100% - var(--pip)); padding: 3px 8px; text-align: start; line-height: 1.25; }
+
+  /* instellingen (scrollen mag, horizontaal niets buiten beeld) */
+  .instellingen { gap: 12px; padding: 2px 2px calc(var(--pip) + 24px); }
+  .instellingen section { padding: 12px 14px; border-width: 5px; border-radius: 24px; min-width: 0; }
+  .instellingen h2 { font-size: 1.15rem; }
+  .keuze-rij { gap: 8px; }
+  .keuze { min-height: 52px; padding: 6px 12px; border-width: 4px; font-size: 1rem; gap: 8px; border-radius: 26px; min-width: 0; }
+  .keuze img { width: 30px; height: 30px; flex: none; }
+  .profiel-regel { flex-wrap: wrap; gap: 8px; }
+  .profiel-regel img { width: 44px; height: 44px; }
+  .profiel-regel .naam { min-width: 0; flex: 1 1 120px; overflow-wrap: anywhere; }
+  .instellingen .knop { font-size: 1rem; min-height: 52px; padding: 6px 16px; }
+  .ov-kop img { width: 44px; height: 44px; }
+  .ov-kop b { font-size: 1.1rem; }
+  .ov-kop span { font-size: .85rem; padding: 3px 10px; }
+  .ov-tabel { font-size: .9rem; }
+  .ov-tabel th, .ov-tabel td { padding: 5px 6px; }
+  .ov-tabel td.getal, .ov-tabel th.getal { width: 48px; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --kop-hoogte: 64px; --knop: 48px; --pip: 72px; }
+  body { flex-direction: row; }
+  #kop { flex-direction: column; justify-content: flex-start; align-items: center; gap: 8px; height: 100%; width: calc(var(--knop) + 16px + env(safe-area-inset-left, 0px));
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+  .kop-ruimte { flex: 1; }
+  .ronde-knop { width: var(--knop); height: var(--knop); border-width: 4px; box-shadow: 0 4px 0 var(--blauw-d), 0 8px 12px rgba(40, 80, 140, .22); }
+  .ronde-knop svg { width: 28px; height: 28px; }
+  #knop-stickers { box-shadow: 0 4px 0 var(--roze-d), 0 8px 12px rgba(40, 80, 140, .22); }
+  .ronde-knop.klein { width: 44px; height: 44px; box-shadow: 0 3px 0 #b9c7da, 0 6px 10px rgba(40, 80, 140, .15); }
+  .ronde-knop.klein svg { width: 24px; height: 24px; }
+  .ronde-knop svg.ring { inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); }
+  .ronde-knop:active { transform: translateY(3px); }
+  .terug-knop { position: fixed; left: max(8px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); z-index: 12; }
+  #scherm { min-width: 0; padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) 8px; }
+  #pip-hoek { right: max(6px, env(safe-area-inset-right)); bottom: max(4px, env(safe-area-inset-bottom)); }
+
+  .knop { min-height: 52px; font-size: 1.2rem; padding: 6px 20px; border-width: 5px; border-radius: 28px; box-shadow: 0 5px 0 var(--blauw-d), 0 10px 16px rgba(40, 80, 140, .25); }
+  .knop.groen { box-shadow: 0 5px 0 var(--groen-d), 0 10px 16px rgba(40, 80, 140, .25); }
+  .knop.rood { box-shadow: 0 5px 0 var(--rood-d), 0 10px 16px rgba(40, 80, 140, .25); }
+
+  .profiel-scherm { gap: 8px; padding-right: calc(var(--pip) - 20px); }
+  .rooster { gap: 10px 12px; max-width: 760px; }
+  .avatar-knop { --av: clamp(64px, 30dvh, 130px); width: var(--av); height: var(--av); padding: 8px; border-width: 5px; box-shadow: 0 5px 0 var(--kleur-d, var(--oranje-d)), 0 8px 12px rgba(40, 80, 140, .22); }
+  .avatar-knop.kleiner { --av: clamp(60px, 22dvh, 100px); padding: 6px; }
+  .avatar-knop:active { transform: translateY(4px); }
+  .taal-rij { gap: 16px; flex-wrap: nowrap; }
+  .taal-knop { width: clamp(120px, 26vw, 200px); min-height: 0; padding: 10px; border-width: 6px; border-radius: 32px; gap: 6px; box-shadow: 0 6px 0 var(--kleur-d), 0 10px 16px rgba(40, 80, 140, .22); }
+  .taal-knop svg { width: clamp(56px, 28dvh, 100px); height: clamp(56px, 28dvh, 100px); }
+  .taal-knop .taalnaam { font-size: 1.4rem; }
+  .taal-knop:active, .taal-knop.gekozen { transform: translateY(5px); }
+
+  .start { gap: 4px; padding-right: calc(var(--pip) - 20px); }
+  .avatar-klein { width: var(--knop); height: var(--knop); padding: 5px; border-width: 4px; box-shadow: 0 4px 0 var(--oranje-d), 0 8px 12px rgba(40, 80, 140, .2); }
+  .spelknoppen { gap: clamp(16px, 5vw, 40px); }
+  .spelknop { --maat: min(40vw, 62dvh); border-width: 7px; padding: 8px; box-shadow: 0 8px 0 var(--kleur-d), 0 14px 20px rgba(40, 80, 140, .25); }
+  .spelknop:active { transform: translateY(6px); }
+  .naamsvermelding { font-size: .62rem; padding: 2px 8px; max-width: 80%; line-height: 1.2; }
+
+  .instellingen { gap: 10px; padding: 2px 2px calc(var(--pip) + 20px); }
+  .instellingen section { padding: 10px 14px; border-width: 5px; border-radius: 24px; min-width: 0; }
+  .instellingen h2 { font-size: 1.1rem; margin-bottom: 8px; }
+  .keuze { min-height: 48px; padding: 4px 12px; border-width: 4px; font-size: 1rem; border-radius: 26px; }
+  .keuze img { width: 30px; height: 30px; }
+  .profiel-regel { flex-wrap: wrap; gap: 8px; }
+  .profiel-regel img { width: 44px; height: 44px; }
+  .instellingen .knop { font-size: 1rem; min-height: 48px; padding: 4px 16px; }
+  .ov-kop img { width: 44px; height: 44px; }
+  .ov-tabel { font-size: .9rem; }
 }
 
 /* ---------- minder beweging ---------- */

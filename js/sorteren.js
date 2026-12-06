@@ -6,9 +6,10 @@ import { kiesWoorden, instellingen, registreerAntwoord, staat } from './staat.js
 import { spreek } from './geluid.js';
 import { pip } from './pip.js';
 import { effect } from './effecten.js';
-import { MIN_SLEEP, MINDER_BEWEGING, schud, maakTimers, maakHerhaalKnop, maakInstructie, rondeKlaar } from './spelhulp.js';
+import { MIN_SLEEP, MINDER_BEWEGING, KLEIN_SCHERM, schud, maakTimers, maakHerhaalKnop, maakInstructie, rondeKlaar } from './spelhulp.js';
 
-const PER_MAND = 3;
+const PER_MAND = 3;       // kaarten per mand op tablet
+const PER_MAND_KLEIN = 2; // op een telefoon: 4 kaarten in totaal, past zonder scrollen
 const MAND_SVG = `<svg class="mand-svg" viewBox="0 0 200 150" aria-hidden="true">
   <path class="mand-lijf" d="M22 44h156l-14 84q-3 14-17 14H53q-14 0-17-14z"/>
   <path class="mand-streep" d="M30 78h140M36 108h128M66 46l7 94M100 46v96M134 46l-7 94"/>
@@ -175,8 +176,9 @@ async function afloop(laatsteGeluid) {
 function nieuweRonde(animatie) {
   const cats = kiesCategorieen().map(id => CATEGORIEEN.find(c => c.id === id));
   const woorden = [];
+  const perMand = KLEIN_SCHERM() ? PER_MAND_KLEIN : PER_MAND;
   for (const c of cats) {
-    const lijst = kiesWoorden(PER_MAND, { categorieen: [c.id] }).filter(w => w.categorie === c.id).slice(0, PER_MAND);
+    const lijst = kiesWoorden(perMand, { categorieen: [c.id] }).filter(w => w.categorie === c.id).slice(0, perMand);
     woorden.push(...lijst);
   }
   // elk woord moet bij een van de twee manden horen

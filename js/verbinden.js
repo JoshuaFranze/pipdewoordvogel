@@ -5,12 +5,13 @@ import { kiesWoorden, instellingen, registreerAntwoord } from './staat.js';
 import { spreek } from './geluid.js';
 import { pip } from './pip.js';
 import { effect } from './effecten.js';
-import { MIN_SLEEP, MINDER_BEWEGING, schud, maakTimers, maakHerhaalKnop, maakInstructie, rondeKlaar } from './spelhulp.js';
+import { MIN_SLEEP, MINDER_BEWEGING, KLEIN_SCHERM, schud, maakTimers, maakHerhaalKnop, maakInstructie, rondeKlaar } from './spelhulp.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const KLEUREN = [['#ff9f43', '#e07b12'], ['#ff7eb6', '#e0558f'], ['#a78bfa', '#7c5fd6'], ['#4aa8ff', '#2f80d6']];
 const GROEN = '#34a755';
-const AANTAL = 4;
+const AANTAL = 4;       // paren per ronde op tablet
+const MIN_RIJ = 100;    // px: lager dan dit past een rij niet fatsoenlijk op een telefoon, dan 3 paren
 
 let s = null; // toestand van het actieve scherm
 
@@ -40,7 +41,7 @@ function puntMuis(e) {
   return { x: e.clientX - v.left, y: e.clientY - v.top };
 }
 function teken(pad, a, b) {
-  const k = Math.max(50, Math.abs(b.x - a.x) * 0.5);
+  const k = Math.max(KLEIN_SCHERM() ? 22 : 50, Math.abs(b.x - a.x) * 0.5);
   pad.setAttribute('d', `M${a.x},${a.y} C${a.x + k},${a.y} ${b.x - k},${b.y} ${b.x},${b.y}`);
   pad._eind = b;
 }
@@ -104,7 +105,7 @@ function goed(kaart, doel, pad) {
   const gesproken = spreek('nl', id);
   pip.blij();
   registreerAntwoord(id, true);
-  if (s.lijnen.length >= AANTAL) { afloop(gesproken); return; }
+  if (s.lijnen.length >= s.aantal) { afloop(gesproken); return; }
   const eigen = s;
   Promise.resolve(gesproken).then(() => {
     if (s === eigen && eigen.leeft && Math.random() < 0.35) pip.zeg(Math.random() < 0.5 ? 'pip-goedzo' : 'pip-super');
@@ -207,15 +208,14 @@ function annuleerSleep() {
   markeerDoel(null);
 }
 
-function nieuweRonde(animatie) {
-  const woorden = kiesWoorden(AANTAL, { categorieen: instellingen().categorieen });
+function bouwVeld(woorden, animatie) {
   const rechts = schudOngelijk(woorden);
-
   s.container.replaceChildren();
   const veld = document.createElement('div');
   veld.className = 'spel vb-veld' + (animatie ? ' nieuw' : '');
   const kolL = document.createElement('div'); kolL.className = 'vb-kol';
   const kolR = document.createElement('div'); kolR.className = 'vb-kol rechts';
+  kolL.style.gridTemplateRows = kolR.style.gridTemplateRows = `repeat(${woorden.length}, minmax(0, 1fr))`;
   s.links = woorden.map((w, i) => {
     const k = maakPlaatjeKaart(w);
     k.classList.add('vb-links');
@@ -239,7 +239,19 @@ function nieuweRonde(animatie) {
   const herhaal = maakHerhaalKnop(() => { pip.actief(); s.instr.speel(); });
   veld.append(herhaal, kolL, kolR, svg);
   s.container.append(veld);
+  s.aantal = woorden.length;
   Object.assign(s, { veld, svg, lijnen: [], gekozen: null, sleep: null, vergrendeld: false, onderdruk: false });
+  return kolL;
+}
+
+function nieuweRonde(animatie) {
+  const woorden = kiesWoorden(AANTAL, { categorieen: instellingen().categorieen });
+  let kolL = bouwVeld(woorden, animatie);
+  // Op een telefoon: past een rij niet (te weinig hoogte), dan maar 3 paren i.p.v. 4.
+  if (KLEIN_SCHERM() && kolL.firstElementChild.getBoundingClientRect().height < MIN_RIJ) {
+    kolL = bouwVeld(woorden.slice(0, AANTAL - 1), animatie);
+  }
+  const veld = s.veld;
 
   veld.addEventListener('pointerdown', pijlOmlaag);
   veld.addEventListener('click', klik, true);
@@ -254,7 +266,12 @@ function nieuweRonde(animatie) {
 registreer('verbinden', {
   toon(container) {
     s = { container, leeft: true, timers: maakTimers(), instr: maakInstructie('pip-verbind'), ro: null, lijnen: [] };
-    s.opResize = () => { annuleerSleep(); herteken(); };
+    s.opResize = () => {
+      annuleerSleep(); herteken();
+      // gedraaid naar een scherm waar 4 paren niet meer passen, en nog niets verbonden: opnieuw opbouwen met 3
+      if (s.aantal === AANTAL && !s.lijnen.length && !s.vergrendeld && KLEIN_SCHERM()
+          && s.links[0].getBoundingClientRect().height < MIN_RIJ) nieuweRonde(false);
+    };
     window.addEventListener('pointermove', pijlBeweeg);
     window.addEventListener('pointerup', pijlOmhoog);
     window.addEventListener('pointercancel', pijlOmhoog);

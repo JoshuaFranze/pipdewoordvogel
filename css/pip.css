@@ -1,5 +1,5 @@
 /* Pip de Woordvogel */
-#pip-hoek { z-index: 190; right: 28px; bottom: 6px; overflow: visible; touch-action: manipulation; cursor: pointer; }
+#pip-hoek { z-index: 190; right: max(28px, env(safe-area-inset-right)); bottom: max(6px, env(safe-area-inset-bottom)); overflow: visible; touch-action: manipulation; cursor: pointer; }
 #pip-hoek svg.pip-svg { overflow: visible; width: 100%; height: 100%; transform-origin: 50% 90%; }
 .pip-svg * { transform-box: fill-box; }
 .pip-svg [transform] { transform-box: view-box; }
@@ -121,6 +121,61 @@
 .ov-tabel .goed { color: #1f8f45; } .ov-tabel .fout { color: #d03a3a; }
 .ov-tabel .vlag { display: inline-block; background: #ff6b6b; color: #fff; border-radius: 10px; padding: 0 8px; font-size: .8rem; margin-left: 8px; }
 
+/* cadeau + sticker-animatie: schaalt mee met het scherm (tablet blijft gelijk: de maxima zijn de oude maten) */
+.sticker-overlay { overflow: hidden; }
+.cadeau { width: min(300px, 62vw, 42dvh); height: min(300px, 62vw, 42dvh); }
+.sticker-groot { --g: min(260px, 60vw, 36dvh); width: var(--g); height: var(--g); margin: calc(var(--g) / -2) 0 0 calc(var(--g) / -2); }
+.nieuw-spul { --g: min(130px, 26vw, 20dvh); width: var(--g); height: var(--g); margin-left: calc(var(--g) / -2); }
+.sticker-overlay .straal { width: min(900px, 190vmax); height: min(900px, 190vmax); margin: calc(min(900px, 190vmax) / -2) 0 0 calc(min(900px, 190vmax) / -2); }
+
+/* =====================================================================
+   TELEFOONS: stickerboek, wolkje van Pip (zie ook style.css, spellen.css)
+   ===================================================================== */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  /* wolkje links van Pip, in dezelfde band onderaan; de staart wijst naar Pip */
+  .pip-wolk { right: calc(100% + 4px); bottom: 14%; max-width: calc(100vw - var(--pip) - 30px); padding: 8px 12px; border-width: 4px; border-radius: 20px; font-size: 1rem; line-height: 1.2;
+    transform-origin: 100% 80%; box-shadow: 0 5px 12px rgba(40, 80, 140, .25); }
+  .pip-wolk::after { right: -10px; bottom: 12px; width: 14px; height: 14px; border: 4px solid #ffd23f; border-left: 0; border-bottom: 0; border-radius: 0 4px 0 0; transform: rotate(45deg); }
+  .pip-wijs { width: 56px; height: 56px; }
+
+  .nieuw-spul { border-width: 6px; padding: 10px; }
+  .sticker-groot.wit { padding: 10px; box-shadow: 0 0 0 6px rgba(255,255,255,.5); }
+
+  .boek { max-height: none; gap: 6px; }
+  .spul-rij { gap: 4px; padding: 4px 10px; border-radius: 28px; }
+  .spul { width: 42px; height: 42px; border-width: 3px; padding: 4px; }
+  .spul.slot::after { font-size: 1.2rem; }
+  .boek-midden { gap: 6px; }
+  .blader { width: 48px; height: 48px; border-width: 4px; box-shadow: 0 4px 0 var(--blauw-d, #2f80d6), 0 8px 12px rgba(40, 80, 140, .22); }
+  .blader svg { width: 26px; height: 26px; }
+  .blader:active { transform: translateY(3px); }
+  .pagina { max-height: none; max-width: none; border-width: 6px; border-radius: 26px; padding: 6px 8px 8px; gap: 4px; box-shadow: 0 6px 0 var(--kleur-d, #e07b12), var(--schaduw); min-width: 0; }
+  .pagina-kop { gap: 10px; }
+  .pagina-kop img { width: 34px; height: 34px; }
+  .pagina-teller { gap: 6px; }
+  .pagina-teller i { width: 12px; height: 12px; border-width: 2px; }
+  .plekken { gap: 8px; }
+  .plek { border-radius: 18px; border-width: 4px; }
+  .plek.leeg::after { font-size: 2rem; }
+  .plek.vol { border-width: 4px; }
+  .plek.vol::before { top: -9px; width: 34px; height: 13px; margin-left: -17px; }
+  .ov-kop span { font-size: .85rem; }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .boek { padding-bottom: calc(var(--pip) + 8px); }
+  .boek-midden { align-items: stretch; }
+  .blader { align-self: center; }
+  .plekken { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .boek { padding-right: calc(var(--pip) + 2px); }
+  .spul { width: 40px; height: 40px; }
+  .pagina { padding: 4px 8px 6px; }
+  .pagina-kop { gap: 8px; }
+  .pagina-kop img { width: 28px; height: 28px; }
+  .plekken { grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+
 @media (max-height: 640px) { .cadeau { width: 240px; height: 240px; } .sticker-groot { width: 210px; height: 210px; margin: -105px 0 0 -105px; } }
 @media (prefers-reduced-motion: reduce) {
   .p-wiebel, .p-adem, .p-kuif { animation: none; }
@@ -128,4 +183,10 @@
   .sticker-overlay .straal { animation: none; }
   .pip-wijs { animation: none; } .pip-wijs > i, .pip-wijs-ring { animation: none; }
   .pagina, .pagina.terug { animation: none; }
+}
+
+/* Telefoon liggend: weinig hoogte. Pip zegt alles hardop en de kinderen lezen nog niet,
+   dus het tekstwolkje laten we hier weg zodat het nooit kaarten bedekt. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .pip-wolk { display: none !important; }
 }

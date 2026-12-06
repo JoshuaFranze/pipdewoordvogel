@@ -22,7 +22,7 @@
 /* ---------- verbinden ---------- */
 /* Let op: kaarten en bolletjes krijgen hier GEEN transform (schaal/draai). De lijnen lopen naar het
    middelpunt van de bolletjes, gemeten met getBoundingClientRect; een transform zou dat verschuiven. */
-.vb-veld { display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 96px; }
+.vb-veld { display: grid; grid-template-columns: 1fr 1.1fr; grid-template-rows: minmax(0, 1fr); column-gap: 96px; }
 .vb-kol { display: grid; grid-template-rows: repeat(4, 1fr); row-gap: 12px; align-items: stretch; min-height: 0; }
 .vb-kol > * { position: relative; min-height: 0; }
 .vb-links { cursor: grab; touch-action: none; }
@@ -128,6 +128,85 @@
 @media (max-height: 640px) {
   .kaart.compact .kaart-plaatje { width: 84px; }
   .kaart.compact .kaart-woord { font-size: 1.8rem; }
+}
+
+/* =====================================================================
+   TELEFOONS (zie ook style.css)
+   Let op in verbinden: geen transform op kaarten/bolletjes, ook niet op telefoons.
+   ===================================================================== */
+@keyframes spel-in-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* gedeeld: staand + liggend */
+@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  .spel.nieuw { animation-name: spel-in-fade; } /* geen transform: de herhaalknop is 'fixed' */
+  .ronde-knop.herhaal { position: fixed; z-index: 12; width: var(--knop); height: var(--knop); padding: 9px; box-shadow: 0 4px 0 var(--oranje-d), 0 8px 12px rgba(40, 80, 140, .22); }
+
+  .kaart { border-width: 5px; border-radius: 26px; box-shadow: 0 5px 0 var(--kleur-d), var(--schaduw); }
+  .luister { width: 40px; height: 40px; padding: 6px; border-width: 3px; box-shadow: 0 3px 0 var(--groen-d); }
+  .luister::after { content: ''; position: absolute; inset: -4px; }
+  .kaart.klaar, .woordkaartje.klaar { box-shadow: 0 5px 0 var(--groen-d), var(--schaduw); }
+  .kaart.klaar::after, .woordkaartje.klaar::after { width: 30px; height: 30px; top: -10px; border-width: 3px; }
+  .kaart.klaar::after { left: -8px; }
+  .woordkaartje.klaar::after { right: -8px; }
+  .vb-lijn { stroke-width: 10; }
+  .vb-punt { width: 30px; height: 30px; margin-top: -15px; border-width: 4px; }
+  .vb-punt.links { right: -16px; }
+  .vb-punt.rechts { left: -16px; }
+  .vb-links.gekozen, .vb-links.sleept { box-shadow: 0 5px 0 var(--kleur-d), 0 0 0 6px rgba(255, 210, 63, .85), var(--schaduw); }
+  .vb-rechts.doel { box-shadow: 0 5px 0 var(--geel-d), 0 0 0 6px rgba(255, 210, 63, .7), var(--schaduw); }
+  .vb-rechts { border-width: 5px; border-radius: 26px; padding: 3px 5px 3px 22px; gap: 4px; box-shadow: 0 5px 0 var(--blauw-d), var(--schaduw); }
+  .vb-rechts .woordkaartje-woord { font-size: min(1.5rem, 5.4vw); min-width: 0; }
+  .vb-kol { row-gap: 10px; }
+  .kaart.plaatjekaart { padding: 4px 6px; border-radius: 26px; box-shadow: 0 5px 0 var(--kleur-d), var(--schaduw); }
+  .plaatjekaart .kaart-thuis { font-size: .85rem; line-height: 1.1; }
+  .plaatjekaart .kaart-thuis[dir="rtl"] { font-size: 1rem; }
+  .plaatjekaart .luister { width: 40px; height: 40px; padding: 6px; }
+
+  /* sorteren: kaarten staand (plaatje boven, woord eronder), 2 per rij */
+  .so-veld { gap: 8px; }
+  .so-kaarten { gap: 10px; }
+  .kaart.compact { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1px; padding: 5px 8px 6px; border-width: 5px; border-radius: 26px;
+    box-shadow: 0 5px 0 var(--kleur-d), var(--schaduw); }
+  .kaart.compact .kaart-plaatje { flex: 1 1 0; min-height: 0; width: 100%; max-width: none; aspect-ratio: auto; object-fit: contain; }
+  .kaart.compact .kaart-woord { font-size: 1.25rem; align-self: center; line-height: 1.1; }
+  .kaart.compact .kaart-thuis { font-size: .85rem; line-height: 1.1; justify-content: center; align-self: center; gap: 4px; max-width: 100%; }
+  .kaart.compact .kaart-thuis[dir="rtl"] { font-size: 1rem; }
+  .kaart.compact .luister { position: absolute; top: 1px; right: 1px; z-index: 2; }
+  .mand-embleem { border-width: 4px; }
+  .mini { max-width: 52px; }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .spel { padding: 0 0 calc(var(--pip) + 8px) 0; }
+  .ronde-knop.herhaal { left: calc(max(10px, env(safe-area-inset-left)) + 2 * (var(--knop) + 8px)); top: calc(env(safe-area-inset-top, 0px) + 6px); }
+
+  .vb-veld { grid-template-columns: 1fr 1.45fr; column-gap: 38px; padding-bottom: calc(var(--pip) + 8px); }
+  .plaatjekaart .luister { position: absolute; top: 1px; right: 1px; z-index: 2; }
+  .plaatjekaart .kaart-thuis { flex-wrap: wrap; justify-content: center; gap: 0 4px; }
+  .plaatjekaart .kaart-plaatje { margin-top: 2px; }
+
+  .so-veld { padding-bottom: calc(var(--pip) + 8px); }
+  .so-manden { flex: none; padding-top: 26px; gap: 14px; }
+  .mand { width: min(38%, 140px); }
+  .so-kaarten { flex: 1 1 0; min-height: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .spel { padding: 0 calc(var(--pip) + 6px) 0 0; }
+  .ronde-knop.herhaal { left: max(8px, env(safe-area-inset-left)); top: calc(max(8px, env(safe-area-inset-top)) + 2 * (var(--knop) + 8px)); }
+
+  .vb-veld { grid-template-columns: 1fr 1.05fr; column-gap: 44px; }
+  .vb-kol { row-gap: 8px; }
+  .kaart.plaatjekaart { flex-direction: row; align-items: center; justify-content: center; gap: 4px; padding: 4px 8px 4px 6px; }
+  .plaatjekaart .kaart-plaatje { flex: 0 1 auto; width: auto; height: 100%; max-width: 52%; aspect-ratio: 1; }
+  .plaatjekaart .kaart-thuis { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 0; }
+  .vb-rechts .woordkaartje-woord { font-size: min(1.7rem, 7dvh); }
+
+  /* sorteren: manden onder elkaar links, kaarten 2x2 rechts */
+  .so-veld { flex-direction: row; align-items: stretch; gap: 10px; }
+  .so-manden { flex: none; width: clamp(104px, 24vw, 190px); flex-direction: column; justify-content: center; padding-top: 22px; gap: 8px; }
+  .mand { width: 100%; max-height: none; }
+  .so-kaarten { flex: 1 1 0; min-width: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
