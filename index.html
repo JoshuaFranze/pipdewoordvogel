@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pip">
+  <meta name="theme-color" content="#9fd8ff">
+  <title>Pip de Woordvogel</title>
+  <link rel="icon" href="img/avatar/uil.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/spellen.css">
+  <link rel="stylesheet" href="css/pip.css">
+</head>
+<body>
+  <div id="lucht" aria-hidden="true">
+    <span class="wolk w1"></span><span class="wolk w2"></span><span class="wolk w3"></span><span class="wolk w4"></span>
+    <span class="heuvel"></span>
+  </div>
+
+  <header id="kop">
+    <button id="knop-thuis" class="ronde-knop" type="button" aria-label="start">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6L4 24h6v16h10V30h8v10h10V24h6z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="knop-stickers" class="ronde-knop" type="button" aria-label="stickerboek">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10c6-2 13-1 18 3 5-4 12-5 18-3v28c-6-2-13-1-18 3-5-4-12-5-18-3z" fill="#fff" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 13v28" stroke="currentColor" stroke-width="3"/><path d="M33 17l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#ffd23f"/></svg>
+    </button>
+    <span class="kop-ruimte"></span>
+    <button id="knop-instellingen" class="ronde-knop klein" type="button" aria-label="instellingen (ingedrukt houden)">
+      <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" pathLength="100"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M21 4h6l1 5 3 1.3 4.4-2.8 4.2 4.2-2.8 4.4L38 19l5 1v6l-5 1-1.3 3 2.8 4.4-4.2 4.2-4.4-2.8L28 38l-1 5h-6l-1-5-3-1.3-4.4 2.8-4.2-4.2 2.8-4.4L10 27l-5-1v-6l5-1 1.3-3-2.8-4.4 4.2-4.2 4.4 2.8L20 9z"/><circle cx="24" cy="23" r="6.5" fill="#fff"/></svg>
+    </button>
+  </header>
+
+  <main id="scherm"></main>
+  <div id="pip-hoek"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
