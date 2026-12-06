@@ -1,1 +1,132 @@
-/* pip.css - agent 3 */
+/* Pip de Woordvogel */
+#pip-hoek { z-index: 190; right: 28px; bottom: 6px; overflow: visible; touch-action: manipulation; cursor: pointer; }
+#pip-hoek svg.pip-svg { overflow: visible; width: 100%; height: 100%; transform-origin: 50% 90%; }
+.pip-svg * { transform-box: fill-box; }
+.pip-svg .sp { display: none; }
+.pip-svg.heeft-hoedje .sp-hoedje, .pip-svg.heeft-zonnebril .sp-zonnebril, .pip-svg.heeft-strik .sp-strik,
+.pip-svg.heeft-kroon .sp-kroon, .pip-svg.heeft-sjaal .sp-sjaal, .pip-svg.heeft-cape .sp-cape { display: inline; }
+.pip-svg.heeft-kroon .sp-hoedje { display: none; }
+.pip-svg.heeft-zonnebril .p-pupil { visibility: hidden; }
+
+.p-ooglid { transform: scaleY(0); transform-origin: 50% 0%; }
+.p-wiebel { transform-origin: 50% 100%; animation: pip-wiebel 4.2s ease-in-out infinite; }
+.p-adem { transform-origin: 50% 100%; animation: pip-adem 3.2s ease-in-out infinite; }
+.p-kantel { transform-origin: 50% 70%; }
+.p-pupil { transition: transform .25s ease-out; }
+.vleugel { transform-origin: 92% 10%; }
+.p-kuif { transform-origin: 50% 100%; animation: pip-kuif 5s ease-in-out infinite; }
+.p-staart { transform-origin: 50% 20%; animation: pip-staart 3.6s ease-in-out infinite; }
+.p-vraag { transform-origin: 50% 100%; }
+.pip-svg.vliegt .p-poten { opacity: 0; }
+.p-snavel-onder, .p-snavel-boven { transform-origin: 50% 0%; }
+@keyframes pip-wiebel { 0%,100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg); } }
+@keyframes pip-adem { 0%,100% { transform: scale(1, 1); } 50% { transform: scale(1.018, 1.03); } }
+@keyframes pip-kuif { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes pip-staart { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* tekstwolkje */
+.pip-wolk { position: absolute; right: 78%; bottom: 74%; width: max-content; max-width: min(300px, 55vw); padding: 12px 20px; background: #fff; color: var(--tekst, #2b3a55);
+  border: 5px solid #ffd23f; border-radius: 28px; font-size: 1.35rem; font-weight: 700; line-height: 1.25; box-shadow: 0 8px 20px rgba(40, 80, 140, .25);
+  opacity: 0; transform: translateY(8px) scale(.85); transform-origin: 100% 100%; transition: opacity .25s, transform .3s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; user-select: text; }
+.pip-wolk.zichtbaar { opacity: 1; transform: none; }
+.pip-wolk:empty { display: none; }
+.pip-wolk::after { content: ''; position: absolute; right: 18px; bottom: -22px; width: 22px; height: 22px; background: #fff; border: 5px solid #ffd23f; border-top: 0; border-left: 0;
+  transform: skewX(30deg) rotate(20deg); border-radius: 0 0 14px 0; }
+
+/* wijs-pijl */
+.pip-wijs { position: fixed; width: 80px; height: 80px; pointer-events: none; animation: pip-stuiter .7s ease-in-out infinite; }
+.pip-wijs > svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+.pip-wijs > i { position: absolute; width: 14px; height: 14px; background: #fff7b0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: pip-fonkel 1s ease-in-out infinite; }
+.pip-wijs > i:nth-of-type(1) { left: -6px; top: 6px; } .pip-wijs > i:nth-of-type(2) { right: -8px; top: 20px; animation-delay: .3s; } .pip-wijs > i:nth-of-type(3) { left: 60px; top: -10px; animation-delay: .6s; }
+.pip-wijs-ring { border: 6px dashed #ffd23f; border-radius: 40px; animation: pip-ring 1s ease-in-out infinite; }
+@keyframes pip-stuiter { 0%,100% { transform: translateY(0); } 50% { transform: translateY(18px); } }
+@keyframes pip-fonkel { 0%,100% { transform: scale(.3) rotate(0); opacity: .4; } 50% { transform: scale(1.4) rotate(30deg); opacity: 1; } }
+@keyframes pip-ring { 0%,100% { opacity: .5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+
+/* stickers: knop-badge en overlay */
+#knop-stickers .badge { position: absolute; right: -8px; top: -8px; min-width: 32px; height: 32px; padding: 0 7px; border-radius: 16px; background: #ff4f6d; color: #fff; border: 3px solid #fff;
+  font-size: 1rem; font-weight: 700; display: grid; place-items: center; box-shadow: 0 3px 6px rgba(0,0,0,.25); line-height: 1; }
+#knop-stickers.stuiter { animation: knop-stuiter .7s ease-out; }
+@keyframes knop-stuiter { 0% { transform: scale(1); } 25% { transform: scale(1.35) rotate(-10deg); } 50% { transform: scale(.9) rotate(6deg); } 75% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+.sticker-overlay { position: fixed; inset: 0; z-index: 180; background: radial-gradient(circle at 50% 45%, rgba(255, 244, 190, .85), rgba(80, 100, 200, .55)); display: grid; place-items: center; animation: overlay-in .3s ease-out; }
+.sticker-overlay.uit { animation: overlay-uit .4s ease-in forwards; }
+@keyframes overlay-in { from { opacity: 0; } }
+@keyframes overlay-uit { to { opacity: 0; } }
+.sticker-overlay .straal { position: absolute; width: 900px; height: 900px; left: 50%; top: 46%; margin: -450px 0 0 -450px; opacity: 0; transition: opacity .4s;
+  background: repeating-conic-gradient(rgba(255, 255, 255, .55) 0 10deg, transparent 10deg 30deg); border-radius: 50%; -webkit-mask-image: radial-gradient(circle, #000 10%, transparent 68%); mask-image: radial-gradient(circle, #000 10%, transparent 68%); animation: straal-draai 10s linear infinite; }
+.sticker-overlay.open .straal { opacity: 1; }
+@keyframes straal-draai { to { transform: rotate(360deg); } }
+.cadeau { position: relative; width: 300px; height: 300px; cursor: pointer; transform-origin: 50% 90%; animation: cadeau-in .6s cubic-bezier(.3, 1.6, .5, 1), cadeau-schud 1.1s ease-in-out .6s infinite; }
+.cadeau svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.cadeau .deksel { transform-box: fill-box; transform-origin: 20% 100%; transition: transform .5s cubic-bezier(.3, 1.8, .5, 1); }
+.sticker-overlay.open .cadeau { animation: none; }
+.sticker-overlay.open .deksel { transform: translate(-30px, -90px) rotate(-38deg); }
+@keyframes cadeau-in { from { transform: scale(0) rotate(-20deg); } }
+@keyframes cadeau-schud { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-9deg) scale(1.04); } 30% { transform: rotate(8deg) scale(1.04); } 45% { transform: rotate(-6deg); } 60% { transform: rotate(5deg); } 75% { transform: rotate(0); } }
+.sticker-groot { position: absolute; left: 50%; top: 46%; width: 260px; height: 260px; margin: -130px 0 0 -130px; pointer-events: none; filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); }
+.sticker-groot.wit { padding: 14px; background: #fff; border-radius: 50%; box-shadow: 0 0 0 10px rgba(255,255,255,.5); filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); }
+.sticker-groot img { width: 100%; height: 100%; display: block; }
+.nieuw-spul { position: absolute; left: 50%; bottom: 14%; width: 130px; height: 130px; margin-left: -65px; background: #fff; border-radius: 50%; border: 8px solid #ffd23f; padding: 14px; display: grid; place-items: center;
+  box-shadow: 0 10px 24px rgba(0,0,0,.3); animation: spul-in .7s cubic-bezier(.3, 1.6, .5, 1); }
+.nieuw-spul svg { width: 100%; height: 100%; }
+@keyframes spul-in { from { transform: scale(0) rotate(-90deg); } }
+
+/* stickerboek */
+.boek { width: min(1000px, 100%); height: 100%; max-height: 640px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.spul-rij { display: flex; gap: 12px; align-items: center; background: rgba(255, 255, 255, .8); border-radius: 36px; padding: 8px 18px; box-shadow: var(--schaduw); flex: none; }
+.spul-rij .spul-pip { width: 56px; height: 56px; }
+.spul { position: relative; width: 70px; height: 70px; border-radius: 50%; background: #fff; border: 5px solid #ffd23f; padding: 8px; display: grid; place-items: center; }
+.spul svg { width: 100%; height: 100%; }
+.spul.slot { border-color: #cdd7e4; border-style: dashed; background: #eef2f7; }
+.spul.slot svg { filter: grayscale(1) brightness(.2); opacity: .22; }
+.spul.slot::after { content: '?'; position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; font-size: 1.8rem; color: #8a9bb3; }
+.spul.nieuw { animation: wiebel .7s ease-in-out 2; }
+.boek-midden { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.blader { width: 84px; height: 84px; flex: none; border-radius: 50%; border: 6px solid var(--blauw-d, #2f80d6); background: var(--blauw, #4aa8ff); color: #fff; display: grid; place-items: center; padding: 0;
+  box-shadow: 0 7px 0 var(--blauw-d, #2f80d6), 0 14px 18px rgba(40, 80, 140, .25); transition: transform .08s, box-shadow .08s; }
+.blader svg { width: 48px; height: 48px; }
+.blader:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--blauw-d, #2f80d6); }
+.blader[disabled] { opacity: .3; box-shadow: none; }
+.pagina { position: relative; flex: 1; max-width: 760px; height: 100%; max-height: 470px; background: #fffaf0; border: 8px solid var(--kleur, #ff9f43); border-radius: 36px; padding: 14px 18px 12px;
+  box-shadow: 0 10px 0 var(--kleur-d, #e07b12), var(--schaduw); display: flex; flex-direction: column; align-items: center; gap: 8px; animation: pagina-in .35s ease-out; touch-action: pan-y; }
+.pagina.terug { animation-name: pagina-in-terug; }
+@keyframes pagina-in { from { opacity: 0; transform: translateX(60px) rotate(2deg); } }
+@keyframes pagina-in-terug { from { opacity: 0; transform: translateX(-60px) rotate(-2deg); } }
+.pagina-kop { display: flex; align-items: center; gap: 12px; flex: none; }
+.pagina-kop img { width: 52px; height: 52px; }
+.pagina-teller { display: flex; gap: 8px; }
+.pagina-teller i { width: 18px; height: 18px; border-radius: 50%; background: #d8dfe9; border: 3px solid #fff; box-shadow: 0 0 0 2px #d8dfe9; }
+.pagina-teller i.nu { background: var(--kleur, #ff9f43); box-shadow: 0 0 0 2px var(--kleur-d, #e07b12); transform: scale(1.2); }
+.plekken { flex: 1; min-height: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 14px; }
+.plek { position: relative; border-radius: 26px; display: grid; place-items: center; padding: 0; background: #f1ece0; border: 5px dashed #cfc6b3; min-height: 0; }
+.plek.leeg::after { content: '?'; font-size: 3rem; font-weight: 700; color: #bdb4a0; }
+.plek.leeg img { position: absolute; width: 62%; height: 62%; filter: grayscale(1) brightness(0) opacity(.12); }
+.plek.vol { background: #fff; border: 5px solid #fff; box-shadow: 0 5px 10px rgba(40, 60, 100, .22), inset 0 0 0 3px #ffe9a8; transform: rotate(var(--scheef, 0deg)); }
+.plek.vol img { width: 80%; height: 80%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+.plek.vol::before { content: ''; position: absolute; top: -12px; left: 50%; width: 46px; height: 18px; margin-left: -23px; background: rgba(255, 224, 130, .75); transform: rotate(-4deg); border-radius: 3px; }
+.plek.wiebel { animation: sticker-wiebel .6s ease-in-out; }
+@keyframes sticker-wiebel { 0%,100% { transform: rotate(var(--scheef, 0deg)) scale(1); } 20% { transform: rotate(-10deg) scale(1.12); } 45% { transform: rotate(9deg) scale(1.12); } 70% { transform: rotate(-4deg) scale(1.05); } }
+
+/* leerkrachtoverzicht */
+.ov-kind { margin: 0 0 18px; }
+.ov-kop { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; flex-wrap: wrap; }
+.ov-kop img { width: 56px; height: 56px; }
+.ov-kop b { font-size: 1.3rem; }
+.ov-kop span { background: #eef5ff; border-radius: 16px; padding: 4px 12px; font-size: 1rem; }
+.ov-tabel { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.ov-tabel th, .ov-tabel td { text-align: left; padding: 6px 10px; border-bottom: 2px solid #e6eef9; }
+.ov-tabel th { background: #f4f9ff; }
+.ov-tabel td.getal, .ov-tabel th.getal { text-align: center; width: 70px; }
+.ov-tabel tr.lastig td { background: #fff1ee; font-weight: 700; }
+.ov-tabel .goed { color: #1f8f45; } .ov-tabel .fout { color: #d03a3a; }
+.ov-tabel .vlag { display: inline-block; background: #ff6b6b; color: #fff; border-radius: 10px; padding: 0 8px; font-size: .8rem; margin-left: 8px; }
+
+@media (max-height: 640px) { .cadeau { width: 240px; height: 240px; } .sticker-groot { width: 210px; height: 210px; margin: -105px 0 0 -105px; } }
+@media (prefers-reduced-motion: reduce) {
+  .p-wiebel, .p-adem, .p-kuif, .p-staart { animation: none; }
+  .cadeau { animation: none; }
+  .sticker-overlay .straal { animation: none; }
+  .pip-wijs { animation: none; } .pip-wijs > i, .pip-wijs-ring { animation: none; }
+  .pagina, .pagina.terug { animation: none; }
+}
