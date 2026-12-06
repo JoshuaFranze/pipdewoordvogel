@@ -47,7 +47,7 @@ const SVG = `
     <ellipse cx="72" cy="66" rx="20" ry="9" fill="#fff" opacity=".35" transform="rotate(-28 72 66)"/>
     <circle cx="62" cy="120" r="10" fill="#ff7b8f" opacity=".55"/><circle cx="138" cy="120" r="10" fill="#ff7b8f" opacity=".55"/>
     <g class="p-vleugel-l"><g class="vleugel">${ZIJ}</g></g>
-    <g transform="translate(200 0) scale(-1 1)"><g class="p-vleugel-r"><g class="vleugel">${ZIJ}</g></g></g>
+    <g class="p-spiegel" transform="translate(200 0) scale(-1 1)"><g class="p-vleugel-r"><g class="vleugel">${ZIJ}</g></g></g>
     <g class="p-gezicht">
       <g class="p-oog p-oog-l"><circle cx="76" cy="96" r="21" fill="#fff" stroke="#e8861a" stroke-width="3"/>
         <g class="p-pupil"><circle cx="76" cy="98" r="14" fill="#3a2a55"/><circle cx="70" cy="91" r="5.5" fill="#fff"/><circle cx="82" cy="104" r="2.6" fill="#fff"/></g>
