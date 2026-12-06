@@ -2,10 +2,12 @@
 
 Een kleine website voor de iPad waarmee kinderen uit groep 3 makkelijke Nederlandse woorden oefenen. De kinderen hoeven nog niet te kunnen lezen: ze zien een plaatje, horen het woord en zien het geschreven woord eronder. Onder elk plaatje staat ook het woord in hun thuistaal (Turks, Syrisch-Arabisch of Portugees), met een eigen luisterknop.
 
+Er zijn 93 woorden in 8 categorieën: dieren, eten, buiten, spullen, in huis, lichaam, kleren en vervoer.
+
 Pip, een vrolijk vogeltje, begeleidt het kind. Er zijn twee spelletjes:
 
-- **Verbinden**: sleep een lijn van het plaatje naar het juiste woord.
-- **Sorteren**: stop het plaatje in de goede mand (dieren, eten, buiten, spullen).
+- **Verbinden**: links staan plaatjes, rechts de Nederlandse woorden. Tik op een plaatje om het woord te horen. Onder elk plaatje staat het woord in de thuistaal, ook met een luisterknop. Het kind sleept een lijn van het bolletje bij het plaatje naar het bolletje bij het goede woord. Tikken kan ook: eerst het plaatje, dan het woord. Een woord kun je ook aantikken om te horen.
+- **Sorteren**: stop het plaatje in de goede mand. Elke ronde zijn er twee manden van twee categorieën die je aan hebt staan.
 
 Voor een goed antwoord krijgt het kind een sticker. Elke vijf stickers krijgt Pip iets nieuws om aan te trekken.
 
@@ -25,10 +27,10 @@ Open daarna in je browser <http://localhost:8000>. Stoppen doe je met Ctrl+C in 
 
 Zo kun je de site op de iPad openen zonder dat je laptop aanstaat.
 
-1. Zet het project in een GitHub-repository (dat is al zo als je dit leest).
+1. Zet het project in een GitHub-repository en push het naar de branch `main`. Het lege bestand `.nojekyll` in de hoofdmap zorgt dat GitHub de bestanden ongewijzigd laat staan.
 2. Ga in de repository naar **Settings** en dan naar **Pages**.
 3. Kies bij **Source** voor *Deploy from a branch*.
-4. Kies bij **Branch** de hoofdbranch (meestal `main`) en de map `/ (root)`. Klik op **Save**.
+4. Kies bij **Branch** `main` en de map `/ (root)`. Klik op **Save**.
 5. Wacht een minuutje. Bovenaan de Pages-instellingen verschijnt het adres, ongeveer `https://jouwnaam.github.io/pipdewoordvogel/`.
 
 Een gratis GitHub-account is genoeg. Let op: een gratis repository is openbaar, dus ook de site is dan voor iedereen te vinden. Er staan geen persoonsgegevens op de site (zie ook het stukje over profielen hieronder).
@@ -88,7 +90,7 @@ En maak dan de geluiden:
 node tools/maak-geluiden.mjs
 ```
 
-Het script maakt een mp3 voor elk woord, elke categorie en elk zinnetje van Pip, in het Nederlands en in de drie thuistalen (ongeveer 130 bestanden). Het duurt een paar minuten. Bestaat een bestand al, dan slaat het script het over. Gaat er iets mis, draai het dan gewoon nog eens: alleen wat ontbreekt wordt opnieuw gemaakt.
+Het script maakt een mp3 voor elk woord, elke categorie en elk zinnetje van Pip, in het Nederlands en in de drie thuistalen (ongeveer 420 bestanden). Het duurt een paar minuten. Bestaat een bestand al, dan slaat het script het over. Gaat er iets mis, draai het dan gewoon nog eens: alleen wat ontbreekt wordt opnieuw gemaakt.
 
 Handige opties:
 
@@ -112,7 +114,7 @@ Liever je eigen stem, of die van een ouder of collega? Dat kan voor elk woord ap
 2. Geef het bestand de naam van het woord, bijvoorbeeld `vis.mp3`.
 3. Zet het in de map van de taal: `audio/nl/vis.mp3`, `audio/tr/vis.mp3`, `audio/ar/vis.mp3` of `audio/pt/vis.mp3`.
 
-Het script slaat bestaande bestanden over, dus je opname wordt niet overschreven. Het groetje van een thuistaal heet `hallo.mp3` (bijvoorbeeld `audio/ar/hallo.mp3`). De zinnetjes van Pip heten `pip-hallo.mp3`, `pip-goedzo.mp3` enzovoort; de namen vind je in `js/woorden.js`.
+Het script slaat bestaande bestanden over, dus je opname wordt niet overschreven. Het groetje van een thuistaal heet `hallo.mp3` (bijvoorbeeld `audio/ar/hallo.mp3`). De zinnetjes van Pip heten `pip-hallo.mp3`, `pip-goedzo.mp3` enzovoort; de namen vind je in `js/woorden.js`. Voor de categorie "in huis" is dat `inhuis.mp3`.
 
 ## Woorden toevoegen of aanpassen
 
@@ -127,7 +129,7 @@ De volgorde is: Nederlands woord (dit is ook de bestandsnaam), Turks, Arabisch, 
 1. **Plaatje**: de site zoekt het plaatje op `img/woorden/<woord>.svg`. De plaatjes komen van [OpenMoji](https://openmoji.org). Zoek op de site een passend plaatje en klik erop: je ziet de hex-code, bijvoorbeeld `1F41F` voor de vis. Download de kleurenversie als SVG en bewaar die als `img/woorden/vis.svg`.
 2. **Geluid**: draai `node tools/maak-geluiden.mjs`. Alleen de nieuwe woorden worden gemaakt.
 
-Kies liever woorden met één duidelijk plaatje dat kinderen herkennen. Een nieuwe categorie vraagt iets meer werk: voeg hem toe aan `CATEGORIEEN` (met een plaatje in `img/categorie/`) en kijk in de spelcode hoe de manden worden gekozen.
+Kies liever woorden met één duidelijk plaatje dat kinderen herkennen. Een nieuwe categorie vraagt iets meer werk: voeg hem toe aan `CATEGORIEEN` (met een plaatje in `img/categorie/`) en geef hem een kleur in `css/style.css` en `css/spellen.css` (zoek op `data-categorie`). Let op: een categorie mag niet hetzelfde id hebben als een woord, want ze delen dezelfde geluidsmap. Daarom heet de categorie "in huis" `inhuis`.
 
 ## De vertalingen laten controleren
 
@@ -144,40 +146,120 @@ Kopieer deze tabel, of print hem, en geef hem mee.
 | Nederlands | Turks | Arabisch (Syrisch) | Portugees | Klopt? |
 |---|---|---|---|---|
 | **dieren** (categorie) | hayvanlar | حيوانات | animais |  |
-| **eten** (categorie) | yiyecekler | أكل | comida |  |
-| **buiten** (categorie) | doğa | طبيعة | natureza |  |
-| **spullen** (categorie) | eşyalar | أغراض | coisas |  |
 | vis | balık | سمكة | peixe |  |
 | aap | maymun | قرد | macaco |  |
 | kip | tavuk | جاجة | galinha |  |
 | koe | inek | بقرة | vaca |  |
 | muis | fare | فارة | rato |  |
 | eend | ördek | بطة | pato |  |
+| hond | köpek | كلب | cão |  |
+| kat | kedi | بسة | gato |  |
+| paard | at | حصان | cavalo |  |
+| schaap | koyun | خاروف | ovelha |  |
+| uil | baykuş | بومة | coruja |  |
+| konijn | tavşan | أرنب | coelho |  |
+| **eten** (categorie) | yiyecekler | أكل | comida |  |
 | ei | yumurta | بيضة | ovo |  |
 | kaas | peynir | جبنة | queijo |  |
 | peer | armut | إجاصة | pera |  |
 | brood | ekmek | خبز | pão |  |
 | melk | süt | حليب | leite |  |
 | appel | elma | تفاحة | maçã |  |
+| banaan | muz | موزة | banana |  |
+| soep | çorba | شوربة | sopa |  |
+| ijs | dondurma | بوظة | gelado |  |
+| taart | pasta | كاتو | bolo |  |
+| druif | üzüm | عنب | uva |  |
+| wortel | havuç | جزرة | cenoura |  |
+| **buiten** (categorie) | doğa | طبيعة | natureza |  |
 | maan | ay | قمر | lua |  |
 | zon | güneş | شمس | sol |  |
 | boom | ağaç | شجرة | árvore |  |
 | roos | gül | وردة | rosa |  |
 | ster | yıldız | نجمة | estrela |  |
 | regen | yağmur | مطر | chuva |  |
+| sneeuw | kar | تلج | neve |  |
+| wolk | bulut | غيمة | nuvem |  |
+| blad | yaprak | ورقة | folha |  |
+| berg | dağ | جبل | montanha |  |
+| zee | deniz | بحر | mar |  |
+| vuur | ateş | نار | fogo |  |
+| **spullen** (categorie) | eşyalar | أغراض | coisas |  |
 | bal | top | طابة | bola |  |
 | boek | kitap | كتاب | livro |  |
-| bed | yatak | تخت | cama |  |
 | pen | kalem | قلم | caneta |  |
+| sleutel | anahtar | مفتاح | chave |  |
+| schaar | makas | مقص | tesoura |  |
+| lamp | lamba | لمبة | lâmpada |  |
+| klok | saat | ساعة | relógio |  |
+| tas | çanta | شنتاية | mochila |  |
+| lepel | kaşık | معلقة | colher |  |
+| kaars | mum | شمعة | vela |  |
+| cadeau | hediye | هدية | presente |  |
+| trommel | davul | طبل | tambor |  |
+| **in huis** (categorie) | evde | بالبيت | em casa |  |
 | huis | ev | بيت | casa |  |
 | deur | kapı | باب | porta |  |
+| bed | yatak | تخت | cama |  |
+| stoel | sandalye | كرسي | cadeira |  |
+| bank | kanepe | كنباية | sofá |  |
+| bad | küvet | بانيو | banheira |  |
+| wc | tuvalet | تواليت | sanita |  |
+| raam | pencere | شباك | janela |  |
+| spiegel | ayna | مراية | espelho |  |
+| douche | duş | دوش | duche |  |
+| tv | televizyon | تلفزيون | televisão |  |
+| zeep | sabun | صابون | sabonete |  |
+| **lichaam** (categorie) | vücut | جسم | corpo |  |
+| hand | el | إيد | mão |  |
+| voet | ayak | إجر | pé |  |
+| oog | göz | عين | olho |  |
+| oor | kulak | أدن | orelha |  |
+| neus | burun | مناخير | nariz |  |
+| mond | ağız | تم | boca |  |
+| been | bacak | رجل | perna |  |
+| tand | diş | سن | dente |  |
+| tong | dil | لسان | língua |  |
+| arm | kol | دراع | braço |  |
+| **kleren** (categorie) | kıyafetler | تياب | roupa |  |
+| sok | çorap | جورب | meia |  |
+| jas | mont | جاكيت | casaco |  |
+| broek | pantolon | بنطلون | calças |  |
+| jurk | elbise | فستان | vestido |  |
+| pet | şapka | كاب | boné |  |
+| schoen | ayakkabı | صباط | sapato |  |
+| laars | çizme | جزمة | bota |  |
+| bril | gözlük | نظارة | óculos |  |
+| sjaal | atkı | شال | cachecol |  |
+| shirt | tişört | تيشيرت | t-shirt |  |
+| want | eldiven | كفوف | luva |  |
+| **vervoer** (categorie) | taşıtlar | مواصلات | transportes |  |
+| auto | araba | سيارة | carro |  |
+| bus | otobüs | باص | autocarro |  |
+| fiets | bisiklet | بسكليت | bicicleta |  |
+| boot | tekne | قارب | barco |  |
+| trein | tren | قطار | comboio |  |
+| vliegtuig | uçak | طيارة | avião |  |
+| step | scooter | سكوتر | trotinete |  |
+| raket | roket | صاروخ | foguetão |  |
+| taxi | taksi | تكسي | táxi |  |
+| tractor | traktör | تراكتور | trator |  |
+| motor | motosiklet | موتور | mota |  |
+| ambulance | ambulans | إسعاف | ambulância |  |
 
 #### Zinnetjes van Pip
 
 | Zin (Nederlands) | Turks | Arabisch (Syrisch) | Portugees | Klopt? |
 |---|---|---|---|---|
+| Hoi! Ik ben Pip. Kom je spelen? |  |  |  |  |
+| Goed zo! |  |  |  |  |
+| Super! |  |  |  |  |
+| Wat knap van jou! |  |  |  |  |
+| Probeer het nog eens. |  |  |  |  |
+| Je krijgt een sticker! |  |  |  |  |
 | Maak een lijn naar het goede woord. | Resmi doğru kelimeye bağla. | وصّل الصورة بالكلمة الصح. | Liga a imagem à palavra certa. |  |
 | Stop het plaatje in de goede mand. | Resmi doğru sepete koy. | حط الصورة بالسلة الصح. | Põe a imagem no cesto certo. |  |
+| Kies een dier. Dat ben jij! |  |  |  |  |
 
 ## Instellingen voor de leerkracht
 
@@ -198,6 +280,8 @@ Alles wordt bewaard **op het apparaat zelf** (in de browser, in `localStorage`) 
 
 De plaatjes zijn van [OpenMoji](https://openmoji.org), het open-source emoji-project. Ze vallen onder de licentie [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). De naamsvermelding staat ook op het startscherm van de site. Als je plaatjes uit de site hergebruikt of aanpast, moet je dezelfde vermelding en dezelfde licentie aanhouden.
 
+Het plaatje van melk (`img/woorden/melk.svg`) is een aangepaste versie van het OpenMoji-glas, met melk erin en een rietje, zodat het geen leeg glas lijkt. Ook dat valt onder CC BY-SA 4.0.
+
 De stemmen zijn gemaakt met Microsoft Azure Speech.
 
 ## Mappen in het kort
@@ -208,6 +292,7 @@ De stemmen zijn gemaakt met Microsoft Azure Speech.
 | `css/` | uiterlijk |
 | `js/woorden.js` | alle woorden, categorieën en zinnetjes |
 | `js/` (rest) | de spelletjes, Pip, stickers en het geluid |
-| `img/` | plaatjes (OpenMoji) |
-| `audio/` | alle mp3's, per taal |
+| `img/` | plaatjes (OpenMoji): `woorden/`, `categorie/`, `avatar/`, `stickers/` |
+| `fonts/` | het lettertype Andika |
+| `audio/` | alle mp3's, per taal (zie `audio/LEESMIJ.md`) |
 | `tools/maak-geluiden.mjs` | script dat de mp3's maakt |
