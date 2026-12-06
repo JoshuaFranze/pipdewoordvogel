@@ -1,1 +1,109 @@
-/* spellen.css - agent 2 */
+/* ===== Spellen: verbinden + sorteren ===== */
+
+.spel { position: relative; width: 100%; height: 100%; touch-action: none; padding: 0 160px 0 100px; }
+.spel.nieuw { animation: spel-in .45s ease-out; }
+@keyframes spel-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* herhaalknop (oor / luidspreker) linksboven */
+.ronde-knop.herhaal { position: absolute; left: 0; top: 0; z-index: 6; width: 72px; height: 72px; padding: 12px;
+  background: var(--oranje); border-color: var(--oranje-d); box-shadow: 0 6px 0 var(--oranje-d), 0 12px 18px rgba(40, 80, 140, .25); }
+.ronde-knop.herhaal svg { width: 100%; height: 100%; }
+
+/* ---------- compacte kaart (plaatje links, woorden rechts) ---------- */
+.kaart.compact { width: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; column-gap: 12px; row-gap: 0;
+  align-items: center; padding: 8px 16px 8px 10px; border-width: 6px; border-radius: 34px; box-shadow: 0 6px 0 var(--kleur-d), var(--schaduw); }
+.kaart.compact .kaart-plaatje { grid-row: 1 / 3; width: 104px; max-width: none; }
+.kaart.compact .kaart-woord { font-size: 2.1rem; align-self: end; justify-self: start; }
+.kaart.compact .kaart-thuis { border-top: 0; padding-top: 0; justify-content: flex-start; font-size: 1.4rem; align-self: start; gap: 8px; }
+.kaart.compact .kaart-thuis[dir="rtl"] { font-size: 1.6rem; }
+.kaart.compact .kaart-thuis-tekst { overflow-wrap: anywhere; }
+.kaart.compact { transition: transform .15s, box-shadow .15s, background-color .2s, border-color .2s; }
+
+/* ---------- verbinden ---------- */
+.vb-veld { display: grid; grid-template-columns: 1.55fr 1fr; column-gap: 90px; }
+.vb-kol { display: grid; grid-template-rows: repeat(4, 1fr); row-gap: 14px; align-items: center; min-height: 0; }
+.vb-kol > * { position: relative; }
+.vb-links { cursor: grab; touch-action: none; }
+.vb-links .kaart-plaatje, .vb-links .kaart-woord { touch-action: none; }
+.vb-lijnen { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; overflow: visible; }
+.vb-lijn { fill: none; stroke-width: 18; stroke-linecap: round; opacity: .92; filter: drop-shadow(0 4px 3px rgba(40, 80, 140, .25)); }
+.vb-lijn.goed { opacity: 1; }
+
+.vb-punt { position: absolute; top: 50%; width: 42px; height: 42px; margin-top: -21px; border-radius: 50%; background: var(--kleur, #4aa8ff);
+  border: 6px solid #fff; box-shadow: 0 3px 8px rgba(40, 80, 140, .35); pointer-events: none; }
+.vb-punt.links { right: -27px; }
+.vb-punt.rechts { left: -27px; background: #cfe0f5; }
+.vb-links.klaar .vb-punt, .vb-rechts.klaar .vb-punt { background: var(--groen-d); }
+
+.vb-links.gekozen, .vb-links.sleept { transform: scale(1.05); z-index: 4; box-shadow: 0 6px 0 var(--kleur-d), 0 0 0 8px rgba(255, 210, 63, .85), var(--schaduw); }
+.vb-links.sleept { cursor: grabbing; }
+.vb-rechts { touch-action: none; min-height: 84px; justify-content: space-between; padding-left: 26px; border-width: 6px;
+  transition: transform .15s, background-color .2s, border-color .2s; }
+.vb-rechts.doel { transform: scale(1.07); background: #fff9d6; border-color: var(--geel-d); box-shadow: 0 6px 0 var(--geel-d), 0 0 0 8px rgba(255, 210, 63, .7), var(--schaduw); }
+
+/* klaar: groen randje + vinkje */
+.kaart.klaar, .woordkaartje.klaar { border-color: var(--groen-d); background: #e6f9ea; box-shadow: 0 6px 0 var(--groen-d), var(--schaduw); animation: pop-klaar .45s ease-out; cursor: default; }
+.kaart.klaar::after, .woordkaartje.klaar::after { content: ''; position: absolute; top: -16px; width: 44px; height: 44px; border-radius: 50%; border: 4px solid #fff;
+  background: var(--groen-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M12 25l8 8 16-17' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 76% no-repeat;
+  box-shadow: 0 3px 8px rgba(40, 80, 140, .3); }
+.kaart.klaar::after { left: -14px; }
+.woordkaartje.klaar::after { right: -14px; }
+@keyframes pop-klaar { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+.schudt { animation: schud .5s ease-in-out; }
+@keyframes schud { 0%,100% { transform: translateX(0); } 15% { transform: translateX(-14px) rotate(-3deg); } 35% { transform: translateX(12px) rotate(3deg); } 55% { transform: translateX(-9px); } 75% { transform: translateX(6px); } }
+
+/* ---------- sorteren ---------- */
+.so-veld { display: flex; flex-direction: column; justify-content: flex-start; gap: 14px; }
+.so-manden { flex: 1 1 0; min-height: 0; padding-top: 64px; display: flex; justify-content: center; align-items: center; gap: 56px; }
+.mand { position: relative; width: min(320px, 44%); aspect-ratio: 200 / 150; max-height: 100%; flex: none; --kleur: #4aa8ff; --kleur-d: #2f80d6; cursor: pointer;
+  transition: transform .18s, filter .18s; touch-action: none; }
+.mand[data-categorie="dieren"]  { --kleur: #ff9f43; --kleur-d: #e07b12; }
+.mand[data-categorie="eten"]    { --kleur: #ff7eb6; --kleur-d: #e0558f; }
+.mand[data-categorie="buiten"]  { --kleur: #5bd07a; --kleur-d: #34a755; }
+.mand[data-categorie="spullen"] { --kleur: #a78bfa; --kleur-d: #7c5fd6; }
+.mand-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 10px rgba(40, 80, 140, .3)); }
+.mand-lijf { fill: var(--kleur); stroke: var(--kleur-d); stroke-width: 5; stroke-linejoin: round; }
+.mand-rand { fill: var(--kleur); stroke: var(--kleur-d); stroke-width: 5; }
+.mand-streep { fill: none; stroke: var(--kleur-d); stroke-width: 4; opacity: .4; stroke-linecap: round; }
+.mand-embleem { position: absolute; left: 50%; top: 66%; width: 36%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #fff;
+  border: 5px solid var(--kleur-d); display: grid; place-items: center; padding: 6%; pointer-events: none; box-shadow: 0 4px 8px rgba(40, 80, 140, .25); }
+.mand-embleem img { width: 100%; height: 100%; display: block; }
+.mand-inhoud { position: absolute; left: 6%; right: 6%; top: -26%; height: 48%; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
+.mini { width: 27%; max-width: 86px; aspect-ratio: 1; margin: 0 -2%; animation: mini-in .4s cubic-bezier(.3,1.8,.5,1); filter: drop-shadow(0 3px 3px rgba(40, 80, 140, .3)); }
+.mini:nth-child(2) { transform: translateY(-8px); }
+@keyframes mini-in { from { transform: translateY(-30px) scale(.3); opacity: 0; } to { opacity: 1; } }
+.mand.over { transform: scale(1.08); filter: brightness(1.08) drop-shadow(0 0 14px rgba(255, 210, 63, .95)); }
+.mand.plop { animation: mand-plop .4s ease-out; }
+@keyframes mand-plop { 0% { transform: scale(1); } 35% { transform: scale(1.1, .92); } 70% { transform: scale(.97, 1.04); } 100% { transform: scale(1); } }
+
+.so-kaarten { flex: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 24px; }
+.so-kaart { --kleur: var(--blauw); --kleur-d: var(--blauw-d); cursor: grab; touch-action: none; will-change: transform; }
+.so-kaart[data-categorie] { --kleur: var(--blauw); --kleur-d: var(--blauw-d); } /* kleur mag het antwoord niet verklappen */
+.so-kaart.sleept { z-index: 30; cursor: grabbing; transition: none; box-shadow: 0 18px 0 rgba(0,0,0,.08), 0 20px 30px rgba(40, 80, 140, .35); }
+.so-kaart.terug { z-index: 30; }
+.so-kaart.valt { z-index: 30; pointer-events: none; }
+.so-kaart.klaar { animation: none; }
+.so-kaart.klaar::after { display: none; }
+
+/* ---------- staand ---------- */
+@media (orientation: portrait) {
+  .spel { padding: 88px 0 0 0; }
+  .ronde-knop.herhaal { left: 4px; top: 4px; }
+  .vb-veld { column-gap: 76px; padding-bottom: 20px; }
+  .vb-kol { row-gap: 18px; }
+  .so-veld { padding-bottom: 136px; }
+  .so-kaarten { gap: 14px 16px; }
+  .mand { width: min(330px, 46%); }
+  .so-manden { gap: 36px; }
+}
+
+@media (max-height: 640px) {
+  .kaart.compact .kaart-plaatje { width: 84px; }
+  .kaart.compact .kaart-woord { font-size: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spel.nieuw, .kaart.klaar, .woordkaartje.klaar, .mand.plop, .mini { animation: none; }
+  .schudt { animation: none; outline: 6px solid var(--rood); outline-offset: 4px; }
+}
