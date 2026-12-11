@@ -1,6 +1,6 @@
 # Pip de Woordvogel
 
-Een kleine website voor de iPad waarmee kinderen uit groep 3 makkelijke Nederlandse woorden oefenen. De kinderen hoeven nog niet te kunnen lezen: ze zien een plaatje, horen het woord en zien het geschreven woord eronder. Onder elk plaatje staat ook het woord in hun thuistaal (Turks, Syrisch-Arabisch of Portugees), met een eigen luisterknop.
+Een kleine website voor de iPad waarmee kinderen uit groep 3 makkelijke Nederlandse woorden oefenen. De kinderen hoeven nog niet te kunnen lezen: ze zien een plaatje, horen het woord en zien het geschreven woord eronder. Onder elk plaatje staat ook het woord in hun thuistaal (Turks, Syrisch-Arabisch, Portugees of Engels), met een eigen luisterknop.
 
 Er zijn 93 woorden in 8 categorieën: dieren, eten, buiten, spullen, in huis, lichaam, kleren en vervoer.
 
@@ -90,7 +90,7 @@ En maak dan de geluiden:
 node tools/maak-geluiden.mjs
 ```
 
-Het script maakt een mp3 voor elk woord, elke categorie en elk zinnetje van Pip, in het Nederlands en in de drie thuistalen (ongeveer 420 bestanden). Het duurt een paar minuten. Bestaat een bestand al, dan slaat het script het over. Gaat er iets mis, draai het dan gewoon nog eens: alleen wat ontbreekt wordt opnieuw gemaakt.
+Het script maakt een mp3 voor elk woord, elke categorie en elk zinnetje van Pip, in het Nederlands en in de vier thuistalen (ongeveer 525 bestanden). Het duurt een paar minuten. Bestaat een bestand al, dan slaat het script het over. Gaat er iets mis, draai het dan gewoon nog eens: alleen wat ontbreekt wordt opnieuw gemaakt.
 
 Handige opties:
 
@@ -114,6 +114,8 @@ Hiervoor heb je `ffmpeg` nodig. De uitkomst komt in `tools/uitspraak-rapport.md`
 
 Het Syrisch-Arabisch wordt beoordeeld als Saoedisch-Arabisch, omdat Azure Syrisch niet kan beoordelen. Daar zijn wat lagere scores dus normaal.
 
+Bij Engels zijn de scores ook lager dan je zou verwachten (gemiddeld rond de 85). Dat komt doordat de Britse beoordeling van Azure eigenlijk met Amerikaanse klanken rekent: een Britse "car" zonder r telt dan als fout. Een Amerikaanse stem scoorde in een test zelfs hoger dan drie Britse stemmen. Kijk bij Engels daarom vooral of Azure het goede woord terughoort (kolom "gehoord"). Bij alle 104 Engelse opnames klopte dat.
+
 ### Portugees uit Brazilië in plaats van Portugal
 
 Het script gebruikt standaard Europees Portugees (`pt-PT`). Komen je leerlingen uit Brazilië, dan pas je bovenin `tools/maak-geluiden.mjs` bij `pt` de stem aan naar `pt-BR-FranciscaNeural` en de `lang` naar `pt-BR`. Zet in `js/woorden.js` ook `bcp` van `pt` op `'pt-BR'`. Verwijder daarna de oude `audio/pt/`-bestanden en draai het script opnieuw.
@@ -124,7 +126,7 @@ Liever je eigen stem, of die van een ouder of collega? Dat kan voor elk woord ap
 
 1. Neem het woord op en bewaar het als **mp3**.
 2. Geef het bestand de naam van het woord, bijvoorbeeld `vis.mp3`.
-3. Zet het in de map van de taal: `audio/nl/vis.mp3`, `audio/tr/vis.mp3`, `audio/ar/vis.mp3` of `audio/pt/vis.mp3`.
+3. Zet het in de map van de taal: `audio/nl/vis.mp3`, `audio/tr/vis.mp3`, `audio/ar/vis.mp3`, `audio/pt/vis.mp3` of `audio/en/vis.mp3`.
 
 Het script slaat bestaande bestanden over, dus je opname wordt niet overschreven. Het groetje van een thuistaal heet `hallo.mp3` (bijvoorbeeld `audio/ar/hallo.mp3`). De zinnetjes van Pip heten `pip-hallo.mp3`, `pip-goedzo.mp3` enzovoort; de namen vind je in `js/woorden.js`. Voor de categorie "in huis" is dat `inhuis.mp3`.
 
@@ -133,10 +135,10 @@ Het script slaat bestaande bestanden over, dus je opname wordt niet overschreven
 Alle woorden staan in `js/woorden.js`. Een woord ziet er zo uit:
 
 ```js
-w('vis', 'balık', 'سمكة', 'peixe', 'dieren'),
+w('vis', 'balık', 'سمكة', 'peixe', 'fish', 'dieren'),
 ```
 
-De volgorde is: Nederlands woord (dit is ook de bestandsnaam), Turks, Arabisch, Portugees en de categorie. Voeg een regel toe op dezelfde manier. Dan nog twee dingen:
+De volgorde is: Nederlands woord (dit is ook de bestandsnaam), Turks, Arabisch, Portugees, Engels en de categorie. Voeg een regel toe op dezelfde manier. Dan nog twee dingen:
 
 1. **Plaatje**: de site zoekt het plaatje op `img/woorden/<woord>.svg`. De plaatjes komen van [OpenMoji](https://openmoji.org). Zoek op de site een passend plaatje en klik erop: je ziet de hex-code, bijvoorbeeld `1F41F` voor de vis. Download de kleurenversie als SVG en bewaar die als `img/woorden/vis.svg`.
 2. **Geluid**: draai `node tools/maak-geluiden.mjs`. Alleen de nieuwe woorden worden gemaakt.
@@ -155,123 +157,123 @@ Zet een vinkje of verbeter het woord in de kolom **Klopt?**. Pas fouten aan in `
 
 Kopieer deze tabel, of print hem, en geef hem mee.
 
-| Nederlands | Turks | Arabisch (Syrisch) | Portugees | Klopt? |
-|---|---|---|---|---|
-| **dieren** (categorie) | hayvanlar | حيوانات | animais |  |
-| vis | balık | سمكة | peixe |  |
-| aap | maymun | قرد | macaco |  |
-| kip | tavuk | جاجة | galinha |  |
-| koe | inek | بقرة | vaca |  |
-| muis | fare | فارة | rato |  |
-| eend | ördek | بطة | pato |  |
-| hond | köpek | كلب | cão |  |
-| kat | kedi | بسة | gato |  |
-| paard | at | حصان | cavalo |  |
-| schaap | koyun | خاروف | ovelha |  |
-| uil | baykuş | بومة | coruja |  |
-| konijn | tavşan | أرنب | coelho |  |
-| **eten** (categorie) | yiyecekler | أكل | comida |  |
-| ei | yumurta | بيضة | ovo |  |
-| kaas | peynir | جبنة | queijo |  |
-| peer | armut | إجاصة | pera |  |
-| brood | ekmek | خبز | pão |  |
-| melk | süt | حليب | leite |  |
-| appel | elma | تفاحة | maçã |  |
-| banaan | muz | موزة | banana |  |
-| soep | çorba | شوربة | sopa |  |
-| ijs | dondurma | بوظة | gelado |  |
-| taart | pasta | كاتو | bolo |  |
-| druif | üzüm | عنب | uva |  |
-| wortel | havuç | جزرة | cenoura |  |
-| **buiten** (categorie) | doğa | طبيعة | natureza |  |
-| maan | ay | قمر | lua |  |
-| zon | güneş | شمس | sol |  |
-| boom | ağaç | شجرة | árvore |  |
-| roos | gül | وردة | rosa |  |
-| ster | yıldız | نجمة | estrela |  |
-| regen | yağmur | مطر | chuva |  |
-| sneeuw | kar | تلج | neve |  |
-| wolk | bulut | غيمة | nuvem |  |
-| blad | yaprak | ورقة | folha |  |
-| berg | dağ | جبل | montanha |  |
-| zee | deniz | بحر | mar |  |
-| vuur | ateş | نار | fogo |  |
-| **spullen** (categorie) | eşyalar | أغراض | coisas |  |
-| bal | top | طابة | bola |  |
-| boek | kitap | كتاب | livro |  |
-| pen | kalem | قلم | caneta |  |
-| sleutel | anahtar | مفتاح | chave |  |
-| schaar | makas | مقص | tesoura |  |
-| lamp | lamba | لمبة | lâmpada |  |
-| klok | saat | ساعة | relógio |  |
-| tas | çanta | شنتاية | mochila |  |
-| lepel | kaşık | معلقة | colher |  |
-| kaars | mum | شمعة | vela |  |
-| cadeau | hediye | هدية | presente |  |
-| trommel | davul | طبل | tambor |  |
-| **in huis** (categorie) | evde | بالبيت | em casa |  |
-| huis | ev | بيت | casa |  |
-| deur | kapı | باب | porta |  |
-| bed | yatak | تخت | cama |  |
-| stoel | sandalye | كرسي | cadeira |  |
-| bank | kanepe | كنباية | sofá |  |
-| bad | küvet | بانيو | banheira |  |
-| wc | tuvalet | تواليت | sanita |  |
-| raam | pencere | شباك | janela |  |
-| spiegel | ayna | مراية | espelho |  |
-| douche | duş | دوش | chuveiro |  |
-| tv | televizyon | تلفزيون | televisão |  |
-| zeep | sabun | صابون | sabonete |  |
-| **lichaam** (categorie) | vücut | جسم | corpo |  |
-| hand | el | إيد | mão |  |
-| voet | ayak | إجر | pé |  |
-| oog | göz | عين | olho |  |
-| oor | kulak | أدن | orelha |  |
-| neus | burun | مناخير | nariz |  |
-| mond | ağız | تم | boca |  |
-| been | bacak | رجل | perna |  |
-| tand | diş | سن | dente |  |
-| tong | dil | لسان | língua |  |
-| arm | kol | دراع | braço |  |
-| **kleren** (categorie) | kıyafetler | تياب | roupa |  |
-| sok | çorap | جورب | meia |  |
-| jas | mont | جاكيت | casaco |  |
-| broek | pantolon | بنطلون | calças |  |
-| jurk | elbise | فستان | vestido |  |
-| pet | şapka | كاب | boné |  |
-| schoen | ayakkabı | صباط | sapato |  |
-| laars | çizme | جزمة | bota |  |
-| bril | gözlük | نظارة | óculos |  |
-| sjaal | atkı | شال | cachecol |  |
-| shirt | tişört | تيشيرت | t-shirt |  |
-| want | eldiven | كفوف | luva |  |
-| **vervoer** (categorie) | taşıtlar | مواصلات | transportes |  |
-| auto | araba | سيارة | carro |  |
-| bus | otobüs | باص | autocarro |  |
-| fiets | bisiklet | بسكليت | bicicleta |  |
-| boot | tekne | قارب | barco |  |
-| trein | tren | قطار | comboio |  |
-| vliegtuig | uçak | طيارة | avião |  |
-| step | scooter | سكوتر | trotinete |  |
-| raket | roket | صاروخ | foguetão |  |
-| taxi | taksi | تكسي | táxi |  |
-| tractor | traktör | تراكتور | trator |  |
-| motor | motosiklet | موتور | mota |  |
-| ambulance | ambulans | إسعاف | ambulância |  |
+| Nederlands | Turks | Arabisch (Syrisch) | Portugees | Engels | Klopt? |
+|---|---|---|---|---|---|
+| **dieren** (categorie) | hayvanlar | حيوانات | animais | animals |  |
+| vis | balık | سمكة | peixe | fish |  |
+| aap | maymun | قرد | macaco | monkey |  |
+| kip | tavuk | جاجة | galinha | chicken |  |
+| koe | inek | بقرة | vaca | cow |  |
+| muis | fare | فارة | rato | mouse |  |
+| eend | ördek | بطة | pato | duck |  |
+| hond | köpek | كلب | cão | dog |  |
+| kat | kedi | بسة | gato | cat |  |
+| paard | at | حصان | cavalo | horse |  |
+| schaap | koyun | خاروف | ovelha | sheep |  |
+| uil | baykuş | بومة | coruja | owl |  |
+| konijn | tavşan | أرنب | coelho | rabbit |  |
+| **eten** (categorie) | yiyecekler | أكل | comida | food |  |
+| ei | yumurta | بيضة | ovo | egg |  |
+| kaas | peynir | جبنة | queijo | cheese |  |
+| peer | armut | إجاصة | pera | pear |  |
+| brood | ekmek | خبز | pão | bread |  |
+| melk | süt | حليب | leite | milk |  |
+| appel | elma | تفاحة | maçã | apple |  |
+| banaan | muz | موزة | banana | banana |  |
+| soep | çorba | شوربة | sopa | soup |  |
+| ijs | dondurma | بوظة | gelado | ice cream |  |
+| taart | pasta | كاتو | bolo | cake |  |
+| druif | üzüm | عنب | uva | grape |  |
+| wortel | havuç | جزرة | cenoura | carrot |  |
+| **buiten** (categorie) | doğa | طبيعة | natureza | nature |  |
+| maan | ay | قمر | lua | moon |  |
+| zon | güneş | شمس | sol | sun |  |
+| boom | ağaç | شجرة | árvore | tree |  |
+| roos | gül | وردة | rosa | rose |  |
+| ster | yıldız | نجمة | estrela | star |  |
+| regen | yağmur | مطر | chuva | rain |  |
+| sneeuw | kar | تلج | neve | snow |  |
+| wolk | bulut | غيمة | nuvem | cloud |  |
+| blad | yaprak | ورقة | folha | leaf |  |
+| berg | dağ | جبل | montanha | mountain |  |
+| zee | deniz | بحر | mar | sea |  |
+| vuur | ateş | نار | fogo | fire |  |
+| **spullen** (categorie) | eşyalar | أغراض | coisas | things |  |
+| bal | top | طابة | bola | ball |  |
+| boek | kitap | كتاب | livro | book |  |
+| pen | kalem | قلم | caneta | pen |  |
+| sleutel | anahtar | مفتاح | chave | key |  |
+| schaar | makas | مقص | tesoura | scissors |  |
+| lamp | lamba | لمبة | lâmpada | lamp |  |
+| klok | saat | ساعة | relógio | clock |  |
+| tas | çanta | شنتاية | mochila | bag |  |
+| lepel | kaşık | معلقة | colher | spoon |  |
+| kaars | mum | شمعة | vela | candle |  |
+| cadeau | hediye | هدية | presente | present |  |
+| trommel | davul | طبل | tambor | drum |  |
+| **in huis** (categorie) | evde | بالبيت | em casa | at home |  |
+| huis | ev | بيت | casa | house |  |
+| deur | kapı | باب | porta | door |  |
+| bed | yatak | تخت | cama | bed |  |
+| stoel | sandalye | كرسي | cadeira | chair |  |
+| bank | kanepe | كنباية | sofá | sofa |  |
+| bad | küvet | بانيو | banheira | bath |  |
+| wc | tuvalet | تواليت | sanita | toilet |  |
+| raam | pencere | شباك | janela | window |  |
+| spiegel | ayna | مراية | espelho | mirror |  |
+| douche | duş | دوش | chuveiro | shower |  |
+| tv | televizyon | تلفزيون | televisão | TV |  |
+| zeep | sabun | صابون | sabonete | soap |  |
+| **lichaam** (categorie) | vücut | جسم | corpo | body |  |
+| hand | el | إيد | mão | hand |  |
+| voet | ayak | إجر | pé | foot |  |
+| oog | göz | عين | olho | eye |  |
+| oor | kulak | أدن | orelha | ear |  |
+| neus | burun | مناخير | nariz | nose |  |
+| mond | ağız | تم | boca | mouth |  |
+| been | bacak | رجل | perna | leg |  |
+| tand | diş | سن | dente | tooth |  |
+| tong | dil | لسان | língua | tongue |  |
+| arm | kol | دراع | braço | arm |  |
+| **kleren** (categorie) | kıyafetler | تياب | roupa | clothes |  |
+| sok | çorap | جورب | meia | sock |  |
+| jas | mont | جاكيت | casaco | coat |  |
+| broek | pantolon | بنطلون | calças | trousers |  |
+| jurk | elbise | فستان | vestido | dress |  |
+| pet | şapka | كاب | boné | cap |  |
+| schoen | ayakkabı | صباط | sapato | shoe |  |
+| laars | çizme | جزمة | bota | boot |  |
+| bril | gözlük | نظارة | óculos | glasses |  |
+| sjaal | atkı | شال | cachecol | scarf |  |
+| shirt | tişört | تيشيرت | t-shirt | T-shirt |  |
+| want | eldiven | كفوف | luva | mitten |  |
+| **vervoer** (categorie) | taşıtlar | مواصلات | transportes | transport |  |
+| auto | araba | سيارة | carro | car |  |
+| bus | otobüs | باص | autocarro | bus |  |
+| fiets | bisiklet | بسكليت | bicicleta | bike |  |
+| boot | tekne | قارب | barco | boat |  |
+| trein | tren | قطار | comboio | train |  |
+| vliegtuig | uçak | طيارة | avião | plane |  |
+| step | scooter | سكوتر | trotinete | scooter |  |
+| raket | roket | صاروخ | foguetão | rocket |  |
+| taxi | taksi | تكسي | táxi | taxi |  |
+| tractor | traktör | تراكتور | trator | tractor |  |
+| motor | motosiklet | موتور | mota | motorbike |  |
+| ambulance | ambulans | إسعاف | ambulância | ambulance |  |
 
 #### Zinnetjes van Pip
 
-| Zin (Nederlands) | Turks | Arabisch (Syrisch) | Portugees | Klopt? |
-|---|---|---|---|---|
-| Hoi! Ik ben Pip. Kom je spelen? |  |  |  |  |
-| Goed zo! |  |  |  |  |
-| Super! |  |  |  |  |
-| Wat knap van jou! |  |  |  |  |
-| Probeer het nog eens. |  |  |  |  |
-| Je krijgt een sticker! |  |  |  |  |
-| Maak een lijn naar het goede woord. | Resmi doğru kelimeye bağla. | وصّل الصورة بالكلمة الصح. | Liga a imagem à palavra certa. |  |
-| Stop het plaatje in de goede mand. | Resmi doğru sepete koy. | حط الصورة بالسلة الصح. | Põe a imagem no cesto certo. |  |
-| Kies een dier. Dat ben jij! |  |  |  |  |
+| Zin (Nederlands) | Turks | Arabisch (Syrisch) | Portugees | Engels | Klopt? |
+|---|---|---|---|---|---|
+| Hoi! Ik ben Pip. Kom je spelen? |  |  |  |  |  |
+| Goed zo! |  |  |  |  |  |
+| Super! |  |  |  |  |  |
+| Wat knap van jou! |  |  |  |  |  |
+| Probeer het nog eens. |  |  |  |  |  |
+| Je krijgt een sticker! |  |  |  |  |  |
+| Maak een lijn naar het goede woord. | Resmi doğru kelimeye bağla. | وصّل الصورة بالكلمة الصح. | Liga a imagem à palavra certa. | Draw a line to the right word. |  |
+| Stop het plaatje in de goede mand. | Resmi doğru sepete koy. | حط الصورة بالسلة الصح. | Põe a imagem no cesto certo. | Put the picture in the right basket. |  |
+| Kies een dier. Dat ben jij! |  |  |  |  |  |
 
 ## Instellingen voor de leerkracht
 

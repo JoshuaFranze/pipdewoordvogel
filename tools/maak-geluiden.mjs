@@ -9,7 +9,7 @@
 // Opties:
 //   --droog            laat alleen zien wat er gemaakt zou worden (geen sleutel nodig)
 //   --opnieuw          bestaande bestanden toch overschrijven (let op: ook eigen opnames!)
-//   --taal ar          alleen deze taal (nl, tr, ar of pt); meerdere kan met een komma: --taal tr,ar
+//   --taal ar          alleen deze taal (nl, tr, ar, pt of en); meerdere kan met een komma: --taal tr,ar
 //   --alleen vis,maan  alleen deze id's (woorden, categorieën, zinnen, of "hallo")
 //
 // Er is geen installatie nodig (Node 18 of nieuwer, geen extra pakketten).
@@ -30,6 +30,7 @@ const STEMMEN = {
   tr: { stem: 'tr-TR-EmelNeural',   lang: 'tr-TR' },
   ar: { stem: 'ar-SY-AmanyNeural',  lang: 'ar-SY' },
   pt: { stem: 'pt-PT-RaquelNeural', lang: 'pt-PT' },
+  en: { stem: 'en-GB-SoniaNeural',  lang: 'en-GB' },
 };
 
 const TEMPO_ZIN = '-15%';    // zinnen en 'hallo'
@@ -106,6 +107,7 @@ const UITSPRAAK = {
   pt: {
     oog: '<phoneme alphabet="ipa" ph="ˈoʎu">olho</phoneme>',        // score 35 -> 95
   },
+  en: {},
 };
 
 function maakSsml(k) {

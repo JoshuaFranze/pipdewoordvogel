@@ -108,16 +108,17 @@ body[data-scherm="profiel"] #knop-thuis, body[data-scherm="profiel"] #knop-stick
 .avatar-knop.plus { --kleur: var(--groen); --kleur-d: var(--groen-d); }
 .avatar-knop.gekozen { transform: scale(1.1); }
 
-.taal-rij { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
-.taal-knop { width: 270px; min-height: 290px; border-radius: 48px; padding: 20px; background: #fff; border: 8px solid var(--kleur); color: var(--tekst);
+.taal-rij { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; gap: 22px; width: min(100%, 1120px); }
+.taal-knop { width: 100%; max-width: 270px; min-height: 290px; border-radius: 48px; padding: 20px; background: #fff; border: 8px solid var(--kleur); color: var(--tekst);
   box-shadow: 0 10px 0 var(--kleur-d), 0 18px 28px rgba(40, 80, 140, .25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   transition: transform .08s, box-shadow .08s; }
 .taal-knop:active, .taal-knop.gekozen { transform: translateY(9px); box-shadow: 0 1px 0 var(--kleur-d); }
 .taal-knop svg { width: 140px; height: 140px; }
-.taal-knop .taalnaam { font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.taal-knop .taalnaam { font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
 .taal-knop.tr { --kleur: #ff7a59; --kleur-d: #d95a3a; }
 .taal-knop.ar { --kleur: #5bd07a; --kleur-d: #34a755; }
 .taal-knop.pt { --kleur: #4aa8ff; --kleur-d: #2f80d6; }
+.taal-knop.en { --kleur: #a78bfa; --kleur-d: #7c5fd6; }
 
 /* ---------- startscherm ---------- */
 .start { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; position: relative; }
@@ -180,6 +181,7 @@ body[data-scherm="profiel"] #knop-thuis, body[data-scherm="profiel"] #knop-stick
 
 /* ---------- staand en klein ---------- */
 @media (orientation: portrait) {
+  .taal-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 600px); gap: 28px; }
   .spelknoppen { flex-direction: column; gap: 36px; }
   .spelknop { --maat: min(72vw, 34vh); }
   :root { --pip: 130px; }
@@ -220,13 +222,13 @@ body[data-scherm="profiel"] #knop-thuis, body[data-scherm="profiel"] #knop-stick
   .rooster { gap: clamp(10px, 3.5vw, 18px); }
   .avatar-knop { --av: clamp(84px, min(29vw, 17dvh), 150px); width: var(--av); height: var(--av); padding: 10px; border-width: 6px;
     box-shadow: 0 6px 0 var(--kleur-d, var(--oranje-d)), 0 10px 16px rgba(40, 80, 140, .22); }
-  .avatar-knop.kleiner { --av: clamp(76px, min(27vw, 13dvh), 130px); padding: 8px; }
+  .avatar-knop.kleiner { --av: clamp(76px, min(27vw, 13dvh), 130px); width: var(--av); height: var(--av); padding: 8px; }
   .avatar-knop:active { transform: translateY(5px); }
-  .taal-rij { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 16px; width: min(100%, 340px); }
-  .taal-knop { width: 100%; min-height: 0; flex-direction: row; justify-content: flex-start; gap: 16px; padding: 10px 20px; border-width: 6px; border-radius: 36px;
+  .taal-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(100%, 360px); }
+  .taal-knop { width: 100%; min-height: 0; padding: 12px 8px; gap: 8px; border-width: 6px; border-radius: 32px;
     box-shadow: 0 6px 0 var(--kleur-d), 0 12px 18px rgba(40, 80, 140, .22); }
-  .taal-knop svg { width: clamp(64px, 18dvh, 96px); height: clamp(64px, 18dvh, 96px); flex: none; }
-  .taal-knop .taalnaam { font-size: 1.8rem; text-align: start; }
+  .taal-knop svg { width: clamp(64px, 17dvh, 100px); height: clamp(64px, 17dvh, 100px); flex: none; }
+  .taal-knop .taalnaam { font-size: 1.45rem; text-align: center; }
   .taal-knop:active, .taal-knop.gekozen { transform: translateY(5px); }
 
   /* start */
@@ -280,12 +282,13 @@ body[data-scherm="profiel"] #knop-thuis, body[data-scherm="profiel"] #knop-stick
   .profiel-scherm { gap: 8px; padding-right: calc(var(--pip) - 20px); }
   .rooster { gap: 10px 12px; max-width: 760px; }
   .avatar-knop { --av: clamp(64px, 30dvh, 130px); width: var(--av); height: var(--av); padding: 8px; border-width: 5px; box-shadow: 0 5px 0 var(--kleur-d, var(--oranje-d)), 0 8px 12px rgba(40, 80, 140, .22); }
-  .avatar-knop.kleiner { --av: clamp(60px, 22dvh, 100px); padding: 6px; }
+  .avatar-knop.kleiner { --av: clamp(60px, 22dvh, 100px); width: var(--av); height: var(--av); padding: 6px; }
   .avatar-knop:active { transform: translateY(4px); }
-  .taal-rij { gap: 16px; flex-wrap: nowrap; }
-  .taal-knop { width: clamp(120px, 26vw, 200px); min-height: 0; padding: 10px; border-width: 6px; border-radius: 32px; gap: 6px; box-shadow: 0 6px 0 var(--kleur-d), 0 10px 16px rgba(40, 80, 140, .22); }
+  .profiel-scherm:has(.taal-rij) { padding-right: 0; }
+  .taal-rij { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: min(calc(100vw - 100px), 760px); }
+  .taal-knop { width: 100%; min-height: 0; padding: 10px 4px; border-width: 6px; border-radius: 32px; gap: 6px; box-shadow: 0 6px 0 var(--kleur-d), 0 10px 16px rgba(40, 80, 140, .22); }
   .taal-knop svg { width: clamp(56px, 28dvh, 100px); height: clamp(56px, 28dvh, 100px); }
-  .taal-knop .taalnaam { font-size: 1.4rem; }
+  .taal-knop .taalnaam { font-size: 1.1rem; }
   .taal-knop:active, .taal-knop.gekozen { transform: translateY(5px); }
 
   .start { gap: 4px; padding-right: calc(var(--pip) - 20px); }

@@ -34,7 +34,7 @@ if (!KEY) { console.error('Zet eerst AZURE_SPEECH_KEY (zie README).'); process.e
 
 // Taalcodes voor de beoordeling. Syrisch-Arabisch wordt niet ondersteund:
 // daarvoor gebruiken we Saoedisch-Arabisch als benadering.
-const LOCALE = { nl: 'nl-NL', tr: 'tr-TR', ar: 'ar-SA', pt: 'pt-PT' };
+const LOCALE = { nl: 'nl-NL', tr: 'tr-TR', ar: 'ar-SA', pt: 'pt-PT', en: 'en-GB' };
 
 const taken = [];
 const alles = [...WOORDEN, ...CATEGORIEEN, ...ZINNEN];
@@ -107,13 +107,14 @@ const regels = [
   ``,
   `${uitslag.length} opnames beoordeeld. Grens: ${GRENS}. Na te luisteren: ${nakijken.length}.`,
   `Arabisch is beoordeeld met Saoedisch-Arabisch (ar-SA), want Syrisch wordt niet ondersteund: daar zijn lagere scores normaal.`,
+  `Engels: de Britse beoordeling (en-GB) rekent met Amerikaanse klanken en is te streng voor een Britse stem (bv. "car" zonder r). Kijk bij Engels vooral of de kolom "gehoord" klopt.`,
   ``,
   `| taal | id | tekst | score | gehoord | zwakke woorden |`,
   `|---|---|---|---|---|---|`,
   ...nakijken.map(u => `| ${u.taal} | ${u.id} | ${u.tekst} | ${u.fout ? 'FOUT: ' + u.fout : u.score} | ${u.gehoord ?? ''} | ${(u.woorden || []).filter(w => w.s < GRENS).map(w => `${w.w} (${w.s}${w.type && w.type !== 'None' ? ', ' + w.type : ''})`).join(', ')} |`),
   ``,
   `## Gemiddelde per taal`,
-  ...['nl', 'tr', 'ar', 'pt'].map(taal => {
+  ...['nl', 'tr', 'ar', 'pt', 'en'].map(taal => {
     const s = uitslag.filter(u => u.taal === taal && typeof u.score === 'number');
     return s.length ? `- ${taal}: ${(s.reduce((a, u) => a + u.score, 0) / s.length).toFixed(1)} (${s.length} opnames)` : null;
   }).filter(Boolean),

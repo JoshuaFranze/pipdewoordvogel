@@ -1,29 +1,45 @@
 # Uitspraakcontrole
 
-422 opnames beoordeeld. Grens: 80. Na te luisteren: 16.
+104 opnames beoordeeld. Grens: 80. Na te luisteren: 35.
 Arabisch is beoordeeld met Saoedisch-Arabisch (ar-SA), want Syrisch wordt niet ondersteund: daar zijn lagere scores normaal.
 
 | taal | id | tekst | score | gehoord | zwakke woorden |
 |---|---|---|---|---|---|
-| ar | maan | قمر | 71 | قمر | قمر (71) |
-| pt | zee | mar | 72 | mar | mar (72) |
-| nl | tong | tong | 73 | tong | tong (73) |
-| nl | sok | sok | 74 | sok | sok (74) |
-| tr | schaap | koyun | 74 | koyun | koyun (74) |
-| tr | banaan | muz | 74 | muz | muz (74) |
-| tr | step | scooter | 76 | scooter | scooter (76) |
-| ar | muis | فارة | 76 | فارة | فارة (76) |
-| ar | pen | قلم | 76 | قلم | قلم (76) |
-| tr | bank | kanepe | 77 | kanepe | kanepe (77) |
-| ar | koe | بقرة | 77 | بقرة | بقرة (77) |
-| pt | bank | sofá | 77 | sofá | sofá (77) |
-| tr | taart | pasta | 78 | pasta | pasta (78) |
-| tr | boom | ağaç | 78 | ağaç | ağaç (78) |
-| ar | bus | باص | 78 | باص | باص (78) |
-| pt | taxi | táxi | 79 | táxi | táxi (79) |
+| en | oor | ear | 47 | ear | ear (47, Mispronunciation) |
+| en | auto | car | 53 | car | car (53, Mispronunciation) |
+| en | tv | TV | 54 | TV | TV (54, Mispronunciation) |
+| en | peer | pear | 57 | pear | pear (57, Mispronunciation) |
+| en | bal | ball | 57 | ball | ball (57, Mispronunciation) |
+| en | oog | eye | 57 | eye | eye (57, Mispronunciation) |
+| en | zee | sea | 61 | sea | sea (61) |
+| en | deur | door | 61 | door | door (61) |
+| en | stoel | chair | 62 | chair | chair (62) |
+| en | bed | bed | 63 | bed | bed (63) |
+| en | sleutel | key | 64 | key | key (64) |
+| en | shirt | T-shirt | 65 | T-shirt | T-shirt (65) |
+| en | ster | star | 66 | star | star (66) |
+| en | tas | bag | 67 | bag | bag (67) |
+| en | bad | bath | 67 | bath | bath (67) |
+| en | arm | arm | 67 | arm | arm (67) |
+| en | bril | glasses | 68 | glasses | glasses (68) |
+| en | eten | food | 68 | food | food (68) |
+| en | kaas | cheese | 69 | cheese | cheese (69) |
+| en | wolk | cloud | 69 | cloud | cloud (69) |
+| en | bus | bus | 69 | bus | bus (69) |
+| en | hond | dog | 70 | dog | dog (70) |
+| en | wortel | carrot | 70 | carrot | carrot (70) |
+| en | vuur | fire | 70 | fire | fire (70) |
+| en | neus | nose | 70 | nose | nose (70) |
+| en | sok | sock | 70 | sock | sock (70) |
+| en | lichaam | body | 70 | body | body (70) |
+| en | paard | horse | 76 | horse | horse (76) |
+| en | brood | bread | 76 | bread | bread (76) |
+| en | appel | apple | 76 | apple | apple (76) |
+| en | druif | grape | 76 | grape | grape (76) |
+| en | cadeau | present | 76 | present | present (76) |
+| en | jurk | dress | 76 | dress | dress (76) |
+| en | schoen | shoe | 76 | shoe | shoe (76) |
+| en | sjaal | scarf | 76 | scarf | scarf (76) |
 
 ## Gemiddelde per taal
-- nl: 96.3 (110 opnames)
-- tr: 91.8 (104 opnames)
-- ar: 93.9 (104 opnames)
-- pt: 96.9 (104 opnames)
+- en: 85.0 (104 opnames)

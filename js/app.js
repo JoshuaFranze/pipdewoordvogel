@@ -32,12 +32,13 @@ function gezicht(kleur, soort) {
     1: '<path d="M30 68c6 14 34 14 40 0z" fill="#7a2e2e"/><path d="M38 76c4 4 20 4 24 0" stroke="#ff7b7b" stroke-width="6" stroke-linecap="round" fill="none"/>',
     2: '<path d="M30 66c8 16 32 16 40 0" stroke="#7a2e2e" stroke-width="6" stroke-linecap="round" fill="none"/>',
     3: '<ellipse cx="50" cy="72" rx="12" ry="9" fill="#7a2e2e"/>',
+    4: '<path d="M28 64h44c0 18-10 26-22 26S28 82 28 64z" fill="#7a2e2e"/><path d="M39 82c7 6 15 6 22 0" stroke="#ff7b7b" stroke-width="5" stroke-linecap="round" fill="none"/>',
   }[soort];
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${kleur}" stroke="rgba(0,0,0,.15)" stroke-width="3"/>
     <circle cx="35" cy="40" r="7" fill="#2b3a55"/><circle cx="65" cy="40" r="7" fill="#2b3a55"/><circle cx="37" cy="38" r="2.5" fill="#fff"/><circle cx="67" cy="38" r="2.5" fill="#fff"/>
     <circle cx="24" cy="58" r="6" fill="#ff8aa0" opacity=".6"/><circle cx="76" cy="58" r="6" fill="#ff8aa0" opacity=".6"/>${mond}</svg>`;
 }
-const GEZICHTEN = { tr: gezicht('#ffcf4a', 1), ar: gezicht('#8fe39f', 2), pt: gezicht('#7cc4ff', 3) };
+const GEZICHTEN = { tr: gezicht('#ffcf4a', 1), ar: gezicht('#8fe39f', 2), pt: gezicht('#7cc4ff', 3), en: gezicht('#c4b0ff', 4) };
 
 /* ---------------- navigatie ---------------- */
 function ga(naam, opties) {
